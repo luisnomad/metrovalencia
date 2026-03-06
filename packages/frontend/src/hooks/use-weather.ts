@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { WeatherCurrentConditions, WeatherAlert } from "@metrovlc/shared";
-import { API_URL } from "../lib/api";
+import { fetchJson, isAbortError } from "../lib/fetch-json";
+import { useToastStore } from "../stores/toast-store";
 
 type WeatherState = {
   data: { current: WeatherCurrentConditions; alerts: WeatherAlert[] } | null;
@@ -12,25 +13,32 @@ export function useWeather(): WeatherState {
   const [data, setData] = useState<{ current: WeatherCurrentConditions; alerts: WeatherAlert[] } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const enqueueToast = useToastStore((state) => state.enqueueToast);
 
   useEffect(() => {
-    let active = true;
-    fetch(`${API_URL}/api/weather`)
-      .then((response) => response.json())
+    const controller = new AbortController();
+
+    fetchJson<{ current: WeatherCurrentConditions; alerts: WeatherAlert[] }>("/api/weather", controller.signal)
       .then((payload) => {
-        if (!active) return;
         setData(payload);
+        setError(null);
         setLoading(false);
       })
       .catch((err) => {
-        if (!active) return;
+        if (isAbortError(err)) return;
         setError(String(err));
         setLoading(false);
+        enqueueToast({
+          id: "weather-error",
+          message: "No se ha podido cargar el estado meteorologico.",
+          tone: "error",
+        });
       });
+
     return () => {
-      active = false;
+      controller.abort();
     };
-  }, []);
+  }, [enqueueToast]);
 
   return { data, loading, error };
 }

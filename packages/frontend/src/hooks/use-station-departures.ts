@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { StationDepartureResponse } from "@metrovlc/shared";
-import { API_URL } from "../lib/api";
+import { fetchJson, isAbortError } from "../lib/fetch-json";
+import { useToastStore } from "../stores/toast-store";
 
 type StationState = {
   data: StationDepartureResponse | null;
@@ -12,6 +13,7 @@ export function useStationDepartures(stationId: string | null): StationState {
   const [data, setData] = useState<StationDepartureResponse | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const enqueueToast = useToastStore((state) => state.enqueueToast);
   const intervalMs = 20000;
 
   useEffect(() => {
@@ -20,22 +22,28 @@ export function useStationDepartures(stationId: string | null): StationState {
       setError(null);
       return;
     }
-    let active = true;
     setLoading(true);
+    let controller: AbortController | null = null;
 
     const fetchDepartures = () => {
-      fetch(`${API_URL}/api/station/${stationId}/departures`)
-        .then((response) => response.json())
+      controller?.abort();
+      controller = new AbortController();
+
+      fetchJson<StationDepartureResponse>(`/api/station/${stationId}/departures`, controller.signal)
         .then((payload) => {
-          if (!active) return;
           setData(payload);
           setError(null);
           setLoading(false);
         })
         .catch((err) => {
-          if (!active) return;
+          if (isAbortError(err)) return;
           setError(String(err));
           setLoading(false);
+          enqueueToast({
+            id: `station-error:${stationId}`,
+            message: "No se han podido cargar las proximas salidas de la estacion.",
+            tone: "error",
+          });
         });
     };
 
@@ -43,10 +51,10 @@ export function useStationDepartures(stationId: string | null): StationState {
     const timer = setInterval(fetchDepartures, intervalMs);
 
     return () => {
-      active = false;
+      controller?.abort();
       clearInterval(timer);
     };
-  }, [stationId]);
+  }, [enqueueToast, stationId]);
 
   return { data, loading, error };
 }

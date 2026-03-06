@@ -2,7 +2,7 @@ import { config } from "../config";
 import { stationIdNameMap } from "@metrovlc/shared";
 import { MemoryCache } from "../cache/memory-cache";
 import { getStationRealtime } from "../adapters/fgv.adapter";
-import type { RealtimeSnapshot, StationDeparture, StationDepartureResponse, TrainPosition, NetworkSnapshot, Direction, Line, Station } from "@metrovlc/shared";
+import type { RealtimeSnapshot, StationDeparture, StationDepartureResponse, TrainPosition, NetworkSnapshot, Direction, Line, LineVariant, Station } from "@metrovlc/shared";
 import { getNetworkSnapshot } from "./gtfs.service";
 
 const realtimeCache = new MemoryCache<RealtimeSnapshot>();
@@ -21,6 +21,14 @@ const inferApproachProgress = (etaSeconds: number) => {
   const remainingRatio = capped / (6 * 60);
   return Number((0.15 + (1 - remainingRatio) * 0.78).toFixed(3));
 };
+
+function getLineVariants(line: Line): Array<Pick<LineVariant, "stations">> {
+  if (line.variants && line.variants.length > 0) {
+    return line.variants;
+  }
+
+  return [{ stations: line.stations }];
+}
 
 function buildStationLookup(network: NetworkSnapshot) {
   const stationById = new Map<string, Station>();
@@ -58,6 +66,23 @@ function resolveDestinationStationId(
   return partialMatch ?? null;
 }
 
+function pickVariantForRealtime(line: Line, stationId: string, destinationStationId: string | null) {
+  const candidates = getLineVariants(line)
+    .filter((variant) => variant.stations.includes(stationId))
+    .sort((left, right) => left.stations.length - right.stations.length);
+
+  if (candidates.length === 0) return null;
+  if (!destinationStationId) return candidates[0];
+
+  const exactCandidate = candidates.find((variant) => {
+    const stationIndex = variant.stations.indexOf(stationId);
+    const destinationIndex = variant.stations.indexOf(destinationStationId);
+    return stationIndex !== -1 && destinationIndex !== -1 && stationIndex !== destinationIndex;
+  });
+
+  return exactCandidate ?? candidates.find((variant) => variant.stations.includes(destinationStationId)) ?? candidates[0];
+}
+
 function buildApproximateTrainPositions(network: NetworkSnapshot, stationRealtime: Array<{ stationId: string; departures: StationDeparture[] }>): TrainPosition[] {
   const linesById = new Map<string, Line>(network.lines.map((line) => [line.id, line]));
   const { stationById, idsByNormalizedName } = buildStationLookup(network);
@@ -69,17 +94,20 @@ function buildApproximateTrainPositions(network: NetworkSnapshot, stationRealtim
       const line = linesById.get(departure.lineId);
       if (!line) return;
 
-      const stationIndex = line.stations.indexOf(stationId);
+      const destinationStationId = resolveDestinationStationId(departure.direction, line, idsByNormalizedName, stationById);
+      const variant = pickVariantForRealtime(line, stationId, destinationStationId);
+      if (!variant) return;
+
+      const stationIndex = variant.stations.indexOf(stationId);
       if (stationIndex === -1) return;
 
-      const destinationStationId = resolveDestinationStationId(departure.direction, line, idsByNormalizedName, stationById);
-      const destinationIndex = destinationStationId ? line.stations.indexOf(destinationStationId) : -1;
+      const destinationIndex = destinationStationId ? variant.stations.indexOf(destinationStationId) : -1;
       const direction: Direction = destinationIndex !== -1 && destinationIndex < stationIndex ? "inbound" : "outbound";
 
       const approachIndex = direction === "outbound" ? stationIndex - 1 : stationIndex + 1;
       const fallbackForwardIndex = direction === "outbound" ? stationIndex + 1 : stationIndex - 1;
-      const currentStationId = line.stations[approachIndex] ?? null;
-      const nextStationId = line.stations[stationIndex] ?? line.stations[fallbackForwardIndex] ?? stationId;
+      const currentStationId = variant.stations[approachIndex] ?? null;
+      const nextStationId = variant.stations[stationIndex] ?? variant.stations[fallbackForwardIndex] ?? stationId;
       const progress = inferApproachProgress(departure.etaMinutes * 60);
 
       trains.push({

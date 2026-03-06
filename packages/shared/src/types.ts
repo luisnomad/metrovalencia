@@ -26,6 +26,13 @@ export interface Station {
   isUnderground: boolean;
 }
 
+export interface LineVariant {
+  id: string;
+  stations: string[];
+  shape: GeoPoint[];
+  destinations: string[];
+}
+
 export interface Line {
   id: string;
   name: string;
@@ -33,6 +40,7 @@ export interface Line {
   type: LineType;
   stations: string[];
   shape: GeoPoint[];
+  variants?: LineVariant[];
 }
 
 export interface NetworkSnapshot {

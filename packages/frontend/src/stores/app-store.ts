@@ -18,6 +18,7 @@ type AppState = {
   selectedLines: string[];
   lineTrainVisibility: Record<string, boolean>;
   lineDestinationFilters: Record<string, LineDestinationFilter>;
+  incidentsVisible: boolean;
   selectedStationId: string | null;
   selectedStationLineId: string | null;
   focusedStationId: string | null;
@@ -35,6 +36,7 @@ type AppState = {
   setSoloLineTrainVisibility: (lineId: string, orderedLineIds: string[]) => void;
   setAllLineTrainVisibility: (visibility: Record<string, boolean>) => void;
   setLineDestinationFilter: (lineId: string, destination: LineDestinationFilter) => void;
+  setIncidentsVisible: (visible: boolean) => void;
   selectStation: (stationId: string | null, lineId?: string | null) => void;
   clearSelectedStation: () => void;
   setSelectedStationId: (id: string | null) => void;
@@ -48,6 +50,7 @@ export const useAppStore = create<AppState>((set) => ({
   selectedLines: [],
   lineTrainVisibility: {},
   lineDestinationFilters: {},
+  incidentsVisible: true,
   selectedStationId: null,
   selectedStationLineId: null,
   focusedStationId: null,
@@ -121,6 +124,7 @@ export const useAppStore = create<AppState>((set) => ({
   setLineDestinationFilter: (lineId, destination) => set((state) => ({
     lineDestinationFilters: { ...state.lineDestinationFilters, [lineId]: destination },
   })),
+  setIncidentsVisible: (incidentsVisible) => set({ incidentsVisible }),
   selectStation: (selectedStationId, selectedStationLineId = null) => set({
     selectedStationId,
     selectedStationLineId,

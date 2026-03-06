@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import type { ServiceAlert } from "@metrovlc/shared";
-import { API_URL } from "../lib/api";
+import { fetchJson, isAbortError } from "../lib/fetch-json";
+import { useToastStore } from "../stores/toast-store";
 
 type AlertsState = {
   data: { alerts: ServiceAlert[] } | null;
@@ -12,25 +13,32 @@ export function useAlerts(): AlertsState {
   const [data, setData] = useState<{ alerts: ServiceAlert[] } | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const enqueueToast = useToastStore((state) => state.enqueueToast);
 
   useEffect(() => {
-    let active = true;
-    fetch(`${API_URL}/api/alerts`)
-      .then((response) => response.json())
+    const controller = new AbortController();
+
+    fetchJson<{ alerts: ServiceAlert[] }>("/api/alerts", controller.signal)
       .then((payload) => {
-        if (!active) return;
         setData(payload);
+        setError(null);
         setLoading(false);
       })
       .catch((err) => {
-        if (!active) return;
+        if (isAbortError(err)) return;
         setError(String(err));
         setLoading(false);
+        enqueueToast({
+          id: "alerts-error",
+          message: "No se han podido cargar los avisos.",
+          tone: "error",
+        });
       });
+
     return () => {
-      active = false;
+      controller.abort();
     };
-  }, []);
+  }, [enqueueToast]);
 
   return { data, loading, error };
 }

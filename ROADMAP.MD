@@ -165,6 +165,7 @@ Parses the static GTFS files from `data/gtfs/`:
 - Parse `stops.txt` → Station list with coordinates
 - Parse `routes.txt` → Line metadata and colors
 - Parse `trips.txt` + `stop_times.txt` → Station ordering per line/direction
+- Filter low-frequency short-turn variants so operational/depot trips do not redefine canonical line geometry (see `docs/gtfs-variant-filtering.md`)
 - This runs ONCE at server startup, caching everything in memory
 
 ### FGV adapter (fgv.adapter.ts)

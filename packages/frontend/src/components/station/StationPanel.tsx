@@ -1,6 +1,7 @@
 import { useAppStore } from "../../stores/app-store";
-import { useStationDepartures } from "../../hooks/use-station-departures";
+import { useSecondTick } from "../../hooks/use-second-tick";
 import { useEffect, useMemo, useState } from "react";
+import type { StationDepartureResponse } from "@metrovlc/shared";
 
 type LiveDeparture = {
   lineId: string;
@@ -11,27 +12,25 @@ type LiveDeparture = {
   stationKey: string;
 };
 
-export function StationPanel() {
+type StationPanelProps = {
+  snapshot: StationDepartureResponse | null;
+  loading: boolean;
+  error: string | null;
+};
+
+export function StationPanel({ snapshot, loading, error }: StationPanelProps) {
   const selectedStationId = useAppStore((state) => state.selectedStationId);
-  const { data, loading } = useStationDepartures(selectedStationId);
-  const [now, setNow] = useState(() => Date.now());
+  const now = useSecondTick(Boolean(selectedStationId && snapshot?.departures?.length));
   const [countdownOrigin, setCountdownOrigin] = useState(() => Date.now());
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setNow(Date.now());
-    }, 1000);
-    return () => clearInterval(timer);
-  }, []);
-
-  useEffect(() => {
-    if (!data) return;
+    if (!snapshot) return;
     setCountdownOrigin(Date.now());
-  }, [data]);
+  }, [snapshot]);
 
   const rows = useMemo(() => {
-    if (!data?.departures?.length) return [];
-    return data.departures.map((dep, index) => {
+    if (!snapshot?.departures?.length) return [];
+    return snapshot.departures.map((dep, index) => {
       const key = `${dep.lineId}-${dep.direction}-${index}`;
       const etaMs = dep.etaMinutes * 60_000 - (now - countdownOrigin);
       return {
@@ -40,9 +39,9 @@ export function StationPanel() {
         etaSeconds: Math.max(0, Math.floor(etaMs / 1000)),
       } as LiveDeparture;
     });
-  }, [countdownOrigin, data, now]);
+  }, [countdownOrigin, now, snapshot]);
 
-  const departures = useMemo(
+  const sortedDepartures = useMemo(
     () => [...rows].sort((left, right) => left.etaSeconds - right.etaSeconds),
     [rows],
   );
@@ -53,13 +52,15 @@ export function StationPanel() {
 
   return (
     <div>
-      <h2 style={{ fontSize: "1rem", marginBottom: "0.5rem" }}>{data?.stationName ?? "Station"} departures</h2>
+      <h2 style={{ fontSize: "1rem", marginBottom: "0.5rem" }}>{snapshot?.stationName ?? "Station"} departures</h2>
       {loading ? (
         <div className="text-xs opacity-70">Loading...</div>
+      ) : error ? (
+        <div className="text-xs opacity-70">Departures are temporarily unavailable.</div>
       ) : (
         <div className="space-y-2">
-          {departures.length ? (
-            departures.map((dep) => {
+          {sortedDepartures.length ? (
+            sortedDepartures.map((dep) => {
               const mins = Math.floor(dep.etaSeconds / 60);
               const secs = String(dep.etaSeconds % 60).padStart(2, "0");
               const departing = dep.etaSeconds <= 0;

@@ -9,14 +9,27 @@ import {
 } from "react";
 import L from "leaflet";
 import { useAppStore } from "../../stores/app-store";
-import type { Line, Station, TrainPosition, Occupancy } from "@metrovlc/shared";
-import { useStationDepartures } from "../../hooks/use-station-departures";
+import type {
+  Line,
+  LineVariant,
+  Station,
+  TrainPosition,
+  Occupancy,
+  ServiceAlert,
+  Severity,
+  StationDepartureResponse,
+} from "@metrovlc/shared";
+import { useSecondTick } from "../../hooks/use-second-tick";
+import { getStationRelevantAlerts } from "../../lib/incidents";
 import "leaflet/dist/leaflet.css";
 
 type MetroMapProps = {
   lines: Line[];
   stations: Station[];
   trains: TrainPosition[];
+  alerts: ServiceAlert[];
+  selectedStationDepartures: StationDepartureResponse | null;
+  selectedStationLoading: boolean;
 };
 
 type SvgPoint = {
@@ -43,6 +56,8 @@ type CorridorGroup = {
 };
 
 type LineGeometry = {
+  variantId: string;
+  stations: string[];
   projectedShapePoints: SvgPoint[];
   renderedShapePoints: SvgPoint[];
   stationShapeIndexes: Map<string, number>;
@@ -52,12 +67,13 @@ const TILE_URL = "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
 const INITIAL_CENTER: [number, number] = [39.4699, -0.3763];
 const INITIAL_ZOOM = 12;
 const PARALLEL_LINES_ZOOM = 13.9;
-const PARALLEL_LINE_GAP_PX = 6;
+const PARALLEL_LINE_GAP_PX = 3.8;
 const VALENCIA_METRO_DEFAULT_BOUNDS = L.latLngBounds(
   [39.405, -0.455],
   [39.505, -0.295],
 );
 const LINE_CLICK_DELAY_MS = 220;
+const VIEWPORT_UPDATE_THROTTLE_MS = 120;
 
 const pickLineId = (lineId: string) => lineId.trim();
 
@@ -218,33 +234,69 @@ function segmentKey(fromStationId: string, toStationId: string): string {
   return [fromStationId, toStationId].sort().join("::");
 }
 
+function getLineVariants(line: Line): Array<Pick<LineVariant, "id" | "stations" | "shape">> {
+  if (!line.variants || line.variants.length === 0) {
+    return [{
+      id: `${line.id}-main`,
+      stations: line.stations,
+      shape: line.shape,
+    }];
+  }
+
+  const [primary] = [...line.variants].sort((left, right) => {
+    if (left.stations.length !== right.stations.length) {
+      return right.stations.length - left.stations.length;
+    }
+    if (left.shape.length !== right.shape.length) {
+      return right.shape.length - left.shape.length;
+    }
+    return left.id.localeCompare(right.id);
+  });
+
+  if (!primary) {
+    return [{
+      id: `${line.id}-main`,
+      stations: line.stations,
+      shape: line.shape,
+    }];
+  }
+
+  return [{
+    id: primary.id,
+    stations: primary.stations,
+    shape: primary.shape,
+  }];
+}
+
 function buildCorridorGroups(lines: Line[]): Map<string, CorridorGroup> {
   const corridors = new Map<string, CorridorGroup>();
 
   lines.forEach((line) => {
-    for (let index = 1; index < line.stations.length; index += 1) {
-      const fromStationId = line.stations[index - 1];
-      const toStationId = line.stations[index];
-      const key = segmentKey(fromStationId, toStationId);
-      const existing = corridors.get(key);
+    getLineVariants(line).forEach((variant) => {
+      for (let index = 1; index < variant.stations.length; index += 1) {
+        const fromStationId = variant.stations[index - 1];
+        const toStationId = variant.stations[index];
+        const key = segmentKey(fromStationId, toStationId);
+        const existing = corridors.get(key);
 
-      if (!existing) {
-        corridors.set(key, {
-          fromStationId,
-          toStationId,
-          lineIds: [line.id],
-        });
-        continue;
-      }
+        if (!existing) {
+          corridors.set(key, {
+            fromStationId,
+            toStationId,
+            lineIds: [line.id],
+          });
+          continue;
+        }
 
-      if (!existing.lineIds.includes(line.id)) {
-        existing.lineIds.push(line.id);
+        if (!existing.lineIds.includes(line.id)) {
+          existing.lineIds.push(line.id);
+        }
       }
-    }
+    });
   });
 
   corridors.forEach((corridor) => {
-    corridor.lineIds.sort((left, right) => left.localeCompare(right, undefined, { numeric: true }));
+    corridor.lineIds.sort(compareLineIds);
   });
 
   return corridors;
@@ -276,9 +328,9 @@ function applyParallelOffsets(
   const deltaY = new Array(geometry.projectedShapePoints.length).fill(0);
   const counts = new Array(geometry.projectedShapePoints.length).fill(0);
 
-  for (let stationIndex = 1; stationIndex < line.stations.length; stationIndex += 1) {
-    const fromStationId = line.stations[stationIndex - 1];
-    const toStationId = line.stations[stationIndex];
+  for (let stationIndex = 1; stationIndex < geometry.stations.length; stationIndex += 1) {
+    const fromStationId = geometry.stations[stationIndex - 1];
+    const toStationId = geometry.stations[stationIndex];
     const corridor = corridors.get(segmentKey(fromStationId, toStationId));
     if (!corridor || corridor.lineIds.length < 2) continue;
 
@@ -294,9 +346,7 @@ function applyParallelOffsets(
     const slotOffset = (slot - (corridor.lineIds.length - 1) / 2) * PARALLEL_LINE_GAP_PX;
     if (slotOffset === 0) continue;
 
-    const orientationFactor =
-      corridor.fromStationId === fromStationId && corridor.toStationId === toStationId ? 1 : -1;
-    const segmentOffset = slotOffset * orientationFactor;
+    const segmentOffset = slotOffset;
     const indices = pointIndicesBetween(fromShapeIndex, toShapeIndex);
 
     indices.forEach((pointIndex, pointOffsetIndex) => {
@@ -339,10 +389,12 @@ function buildNetworkBounds(lines: Line[], stations: Station[]): L.LatLngBounds 
   const latLngs: L.LatLngTuple[] = [];
 
   lines.forEach((line) => {
-    line.shape.forEach((point) => {
-      if (Number.isFinite(point.lat) && Number.isFinite(point.lng)) {
-        latLngs.push([point.lat, point.lng]);
-      }
+    getLineVariants(line).forEach((variant) => {
+      variant.shape.forEach((point) => {
+        if (Number.isFinite(point.lat) && Number.isFinite(point.lng)) {
+          latLngs.push([point.lat, point.lng]);
+        }
+      });
     });
   });
 
@@ -356,6 +408,17 @@ function buildNetworkBounds(lines: Line[], stations: Station[]): L.LatLngBounds 
   return L.latLngBounds(latLngs);
 }
 
+function severityRank(severity: Severity) {
+  if (severity === "critical") return 3;
+  if (severity === "warning") return 2;
+  return 1;
+}
+
+function mergeSeverity(current: Severity | null, next: Severity): Severity {
+  if (!current) return next;
+  return severityRank(next) > severityRank(current) ? next : current;
+}
+
 function suppressPointerEvent(
   event: ReactMouseEvent<SVGElement> | ReactKeyboardEvent<SVGElement> | ReactPointerEvent<SVGElement>,
 ) {
@@ -366,17 +429,59 @@ function suppressPointerEvent(
   nativeEvent?.stopImmediatePropagation?.();
 }
 
-export function MetroMap({ lines, stations, trains }: MetroMapProps) {
+function pickVariantForStation(line: Line, stationId: string) {
+  const variants = getLineVariants(line)
+    .filter((variant) => variant.stations.includes(stationId))
+    .sort((left, right) => left.stations.length - right.stations.length);
+
+  return variants[0] ?? null;
+}
+
+function pickGeometryForStationPair(
+  geometries: LineGeometry[],
+  fromStationId: string,
+  toStationId: string,
+): LineGeometry | null {
+  let best: LineGeometry | null = null;
+  let bestScore = Number.POSITIVE_INFINITY;
+
+  geometries.forEach((geometry) => {
+    const fromIndex = geometry.stationShapeIndexes.get(fromStationId);
+    const toIndex = geometry.stationShapeIndexes.get(toStationId);
+    if (fromIndex === undefined || toIndex === undefined || fromIndex === toIndex) {
+      return;
+    }
+
+    const score = Math.abs(toIndex - fromIndex);
+    if (score < bestScore) {
+      best = geometry;
+      bestScore = score;
+    }
+  });
+
+  return best;
+}
+
+export function MetroMap({
+  lines,
+  stations,
+  trains,
+  alerts,
+  selectedStationDepartures,
+  selectedStationLoading,
+}: MetroMapProps) {
   const mapContainerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<L.Map | null>(null);
   const pendingFrameRef = useRef<number | null>(null);
   const lineClickTimeoutRef = useRef<number | null>(null);
   const hasFittedNetworkRef = useRef(false);
+  const lastViewportUpdateRef = useRef(0);
 
   const lineSelectionMode = useAppStore((state) => state.lineSelectionMode);
   const selectedLines = useAppStore((state) => state.selectedLines);
   const lineTrainVisibility = useAppStore((state) => state.lineTrainVisibility);
   const lineDestinationFilters = useAppStore((state) => state.lineDestinationFilters);
+  const incidentsVisible = useAppStore((state) => state.incidentsVisible);
   const selectedStationId = useAppStore((state) => state.selectedStationId);
   const selectedStationLineId = useAppStore((state) => state.selectedStationLineId);
   const focusedStationId = useAppStore((state) => state.focusedStationId);
@@ -411,8 +516,8 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
   const [initError, setInitError] = useState<string | null>(null);
   const [mapReady, setMapReady] = useState(false);
   const [hoveredStationId, setHoveredStationId] = useState<string | null>(null);
-  const [trainClock, setTrainClock] = useState(() => Date.now());
   const [stationCountdownOrigin, setStationCountdownOrigin] = useState(() => Date.now());
+  const trainClock = useSecondTick(trains.length > 0 || Boolean(selectedStationId));
   const [viewport, setViewport] = useState<ViewportState>({
     width: 0,
     height: 0,
@@ -420,9 +525,11 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
     revision: 0,
   });
   const networkBounds = useMemo(() => buildNetworkBounds(lines, stations), [lines, stations]);
-  const { data: selectedStationDepartures, loading: selectedStationLoading } = useStationDepartures(selectedStationId);
 
-  const scheduleViewportUpdate = () => {
+  const scheduleViewportUpdate = (force = false) => {
+    const now = performance.now();
+    if (!force && now - lastViewportUpdateRef.current < VIEWPORT_UPDATE_THROTTLE_MS) return;
+    lastViewportUpdateRef.current = now;
     if (pendingFrameRef.current !== null) return;
 
     pendingFrameRef.current = requestAnimationFrame(() => {
@@ -431,23 +538,25 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
       if (!map) return;
 
       const size = map.getSize();
+      const zoom = map.getZoom();
       setViewport((current) => ({
         width: size.x,
         height: size.y,
-        zoom: map.getZoom(),
+        zoom,
         revision: current.revision + 1,
       }));
     });
   };
 
   const getLinePoints = (map: L.Map, line: Line) => {
-    const shapePoints = line.shape
+    const baseVariant = getLineVariants(line)[0];
+    const shapePoints = baseVariant.shape
       .map((point) => projectPoint(map, point.lat, point.lng))
       .filter((point): point is SvgPoint => point !== null);
 
     if (shapePoints.length >= 2) return shapePoints;
 
-    return line.stations
+    return baseVariant.stations
       .map((stationId) => stationById.get(stationId))
       .filter((station): station is Station => station !== undefined)
       .map((station) => projectPoint(map, station.lat, station.lng))
@@ -468,7 +577,7 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
     if (!hasFittedNetworkRef.current) {
       hasFittedNetworkRef.current = true;
       map.fitBounds(VALENCIA_METRO_DEFAULT_BOUNDS, { padding: [20, 20], maxZoom: 13.4 });
-      scheduleViewportUpdate();
+      scheduleViewportUpdate(true);
     }
   }, [mapReady, networkBounds]);
 
@@ -480,10 +589,12 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
     if (!line) return;
 
     const latLngs: L.LatLngTuple[] = [];
-    line.shape.forEach((point) => {
-      if (Number.isFinite(point.lat) && Number.isFinite(point.lng)) {
-        latLngs.push([point.lat, point.lng]);
-      }
+    getLineVariants(line).forEach((variant) => {
+      variant.shape.forEach((point) => {
+        if (Number.isFinite(point.lat) && Number.isFinite(point.lng)) {
+          latLngs.push([point.lat, point.lng]);
+        }
+      });
     });
     if (latLngs.length === 0) {
       line.stations
@@ -505,7 +616,7 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
       paddingBottomRight: [horizontalPadding, verticalPadding],
       maxZoom: 15.8,
     });
-    scheduleViewportUpdate();
+    scheduleViewportUpdate(true);
   }, [focusRequestVersion, focusedLineId, linesById, mapReady, stationById]);
 
   useEffect(() => {
@@ -526,9 +637,10 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
     if (preferredLineId) {
       const line = linesById.get(preferredLineId);
       if (line) {
-        const stationIndex = line.stations.indexOf(focusedStationId);
+        const variant = pickVariantForStation(line, focusedStationId);
+        const stationIndex = variant?.stations.indexOf(focusedStationId) ?? -1;
         for (let offset = -1; offset <= 1; offset += 1) {
-          const adjacentId = line.stations[stationIndex + offset];
+          const adjacentId = stationIndex >= 0 ? variant?.stations[stationIndex + offset] : undefined;
           if (!adjacentId || adjacentId === focusedStationId) continue;
           const adjacentStation = stationById.get(adjacentId);
           if (adjacentStation) {
@@ -557,7 +669,7 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
         maxZoom: 16.2,
       });
     }
-    scheduleViewportUpdate();
+    scheduleViewportUpdate(true);
   }, [
     focusedStationId,
     focusedStationLineId,
@@ -567,16 +679,6 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
     stationById,
     stationFocusRequestVersion,
   ]);
-
-  useEffect(() => {
-    if (trains.length === 0 && !selectedStationId) return;
-
-    const timer = setInterval(() => {
-      setTrainClock(Date.now());
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [selectedStationId, trains.length]);
 
   useEffect(() => {
     if (!selectedStationDepartures) return;
@@ -609,39 +711,38 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
 
       requestAnimationFrame(() => {
         map.invalidateSize();
-        scheduleViewportUpdate();
+        scheduleViewportUpdate(true);
       });
 
       map.whenReady(() => {
         setMapReady(true);
-        scheduleViewportUpdate();
+        scheduleViewportUpdate(true);
       });
     } catch (error) {
       setInitError(error instanceof Error ? error.message : "Unable to initialize map.");
       return;
     }
 
-    const onViewChange = () => {
-      scheduleViewportUpdate();
-    };
+    const onViewChange = () => scheduleViewportUpdate(false);
+    const onViewSettled = () => scheduleViewportUpdate(true);
     const onMapClick = () => {
       clearSelectedStation();
       setHoveredStationId(null);
     };
 
     map.on("move", onViewChange);
-    map.on("moveend", onViewChange);
+    map.on("moveend", onViewSettled);
     map.on("zoom", onViewChange);
-    map.on("zoomend", onViewChange);
-    map.on("resize", onViewChange);
+    map.on("zoomend", onViewSettled);
+    map.on("resize", onViewSettled);
     map.on("click", onMapClick);
 
     return () => {
       map.off("move", onViewChange);
-      map.off("moveend", onViewChange);
+      map.off("moveend", onViewSettled);
       map.off("zoom", onViewChange);
-      map.off("zoomend", onViewChange);
-      map.off("resize", onViewChange);
+      map.off("zoomend", onViewSettled);
+      map.off("resize", onViewSettled);
       map.off("click", onMapClick);
       if (pendingFrameRef.current !== null) {
         cancelAnimationFrame(pendingFrameRef.current);
@@ -656,63 +757,97 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
     };
   }, [clearSelectedStation]);
 
-  const projectedOverlay = useMemo(() => {
+  const projectedBase = useMemo(() => {
     const map = mapRef.current;
     if (!mapReady || !map || viewport.width === 0 || viewport.height === 0) {
-      return { linePaths: [], projectedStations: [], projectedTrains: [] };
+      return { linePaths: [], projectedStations: [], lineGeometryById: new Map<string, LineGeometry[]>() };
     }
 
     const isLineActive = (lineId: string) =>
       lineSelectionMode === "all" || selectedLines.includes(lineId);
 
     const corridorGroups = buildCorridorGroups(lines);
-    const lineGeometryById = new Map<string, LineGeometry>();
+    const lineGeometryById = new Map<string, LineGeometry[]>();
+    const alertSeverityByLineId = new Map<string, Severity>();
+    const alertSeverityByStationId = new Map<string, Severity>();
 
-    lines.forEach((line) => {
-      const projectedShapePoints = line.shape
-        .map((point) => projectPoint(map, point.lat, point.lng))
-        .filter((point): point is SvgPoint => point !== null);
-
-      const stationShapeIndexes = new Map<string, number>();
-      if (line.shape.length > 0) {
-        line.stations.forEach((stationId) => {
-          const station = stationById.get(stationId);
-          if (!station) return;
-
-          stationShapeIndexes.set(
-            stationId,
-            nearestPointIndex(line.shape, { lat: station.lat, lng: station.lng }),
+    if (incidentsVisible) {
+      alerts.forEach((alert) => {
+        alert.affectedLines.forEach((lineId) => {
+          alertSeverityByLineId.set(
+            lineId,
+            mergeSeverity(alertSeverityByLineId.get(lineId) ?? null, alert.severity),
           );
         });
-      }
 
-      const geometry: LineGeometry = {
-        projectedShapePoints,
-        renderedShapePoints: projectedShapePoints,
-        stationShapeIndexes,
-      };
+        alert.affectedStations.forEach((stationId) => {
+          alertSeverityByStationId.set(
+            stationId,
+            mergeSeverity(alertSeverityByStationId.get(stationId) ?? null, alert.severity),
+          );
+        });
+      });
+    }
 
-      if (viewport.zoom >= PARALLEL_LINES_ZOOM) {
-        geometry.renderedShapePoints = applyParallelOffsets(line, geometry, corridorGroups);
-      }
+    lines.forEach((line) => {
+      const variants = getLineVariants(line).map((variant) => {
+        const projectedShapePoints = variant.shape
+          .map((point) => projectPoint(map, point.lat, point.lng))
+          .filter((point): point is SvgPoint => point !== null);
 
-      lineGeometryById.set(line.id, geometry);
+        const stationShapeIndexes = new Map<string, number>();
+        if (variant.shape.length > 0) {
+          variant.stations.forEach((stationId) => {
+            const station = stationById.get(stationId);
+            if (!station) return;
+
+            stationShapeIndexes.set(
+              stationId,
+              nearestPointIndex(variant.shape, { lat: station.lat, lng: station.lng }),
+            );
+          });
+        }
+
+        const geometry: LineGeometry = {
+          variantId: variant.id,
+          stations: variant.stations,
+          projectedShapePoints,
+          renderedShapePoints: projectedShapePoints,
+          stationShapeIndexes,
+        };
+
+        if (viewport.zoom >= PARALLEL_LINES_ZOOM) {
+          geometry.renderedShapePoints = applyParallelOffsets(line, geometry, corridorGroups);
+        }
+
+        return geometry;
+      });
+
+      lineGeometryById.set(line.id, variants);
     });
 
     const linePaths = lines.flatMap((line) => {
-      const geometry = lineGeometryById.get(line.id);
-      const points = geometry && geometry.renderedShapePoints.length >= 2
-        ? geometry.renderedShapePoints
-        : getLinePoints(map, line);
-      const path = pointsToPath(points);
-      if (!path) return [];
+      const geometries: LineGeometry[] = lineGeometryById.get(line.id) ?? [];
+      const paths = geometries
+        .map((geometry) => {
+          const points = geometry.renderedShapePoints.length >= 2
+            ? geometry.renderedShapePoints
+            : getLinePoints(map, line);
+          const path = pointsToPath(points);
+          if (!path) return null;
 
-      return [{
-        id: line.id,
-        color: line.color,
-        d: path,
-        muted: !isLineActive(line.id),
-      }];
+          return {
+            id: `${line.id}:${geometry.variantId}`,
+            lineId: line.id,
+            color: line.color,
+            d: path,
+            muted: !isLineActive(line.id),
+            alertSeverity: alertSeverityByLineId.get(line.id) ?? null,
+          };
+        })
+        .filter((path): path is NonNullable<typeof path> => path !== null);
+
+      return paths;
     });
 
     const projectedStations = stations.flatMap((station) => {
@@ -728,13 +863,39 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
         isHub: station.lines.length > 1,
         muted: !station.lines.some((lineId) => isLineActive(lineId)),
         selected: station.id === selectedStationId,
+        alertSeverity: alertSeverityByStationId.get(station.id) ?? null,
         showLabel: station.id === selectedStationId
           || viewport.zoom >= 12.75 && station.lines.length > 1
           || viewport.zoom >= 14.2,
       }];
     });
 
-    const projectedTrains = trains
+    return { linePaths, projectedStations, lineGeometryById };
+  }, [
+    alerts,
+    lineSelectionMode,
+    incidentsVisible,
+    lines,
+    mapReady,
+    selectedLines,
+    selectedStationId,
+    stations,
+    viewport.height,
+    viewport.revision,
+    viewport.width,
+    viewport.zoom,
+  ]);
+
+  const projectedTrains = useMemo(() => {
+    const map = mapRef.current;
+    if (!mapReady || !map || viewport.width === 0 || viewport.height === 0) {
+      return [];
+    }
+
+    const isLineActive = (lineId: string) =>
+      lineSelectionMode === "all" || selectedLines.includes(lineId);
+
+    return trains
       .filter((train) => (lineTrainVisibility[train.lineId] ?? false))
       .filter((train) => isLineActive(train.lineId))
       .filter((train) => {
@@ -744,7 +905,7 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
       .flatMap((train, index) => {
         const line = linesById.get(pickLineId(train.lineId));
         if (!line) return [];
-        const geometry = lineGeometryById.get(line.id);
+        const geometries: LineGeometry[] = projectedBase.lineGeometryById.get(line.id) ?? [];
 
         const timestampMs = Date.parse(train.timestamp);
         const elapsedSeconds = Number.isFinite(timestampMs) ? Math.max(0, (trainClock - timestampMs) / 1000) : 0;
@@ -757,13 +918,13 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
           fromStation
           && toStation
           && fromStation.id !== toStation.id
-          && geometry
-          && geometry.renderedShapePoints.length >= 2
+          && geometries.length > 0
         ) {
-          const fromShapeIndex = geometry.stationShapeIndexes.get(fromStation.id);
-          const toShapeIndex = geometry.stationShapeIndexes.get(toStation.id);
+          const geometry: LineGeometry | null = pickGeometryForStationPair(geometries, fromStation.id, toStation.id);
+          const fromShapeIndex = geometry?.stationShapeIndexes.get(fromStation.id);
+          const toShapeIndex = geometry?.stationShapeIndexes.get(toStation.id);
 
-          if (fromShapeIndex !== undefined && toShapeIndex !== undefined) {
+          if (geometry && fromShapeIndex !== undefined && toShapeIndex !== undefined) {
             const segmentPoints = slicePolyline(
               geometry.renderedShapePoints,
               fromShapeIndex,
@@ -777,8 +938,8 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
         }
 
         if (!point) {
-          const points = geometry && geometry.renderedShapePoints.length >= 2
-            ? geometry.renderedShapePoints
+          const points = geometries[0] && geometries[0].renderedShapePoints.length >= 2
+            ? geometries[0].renderedShapePoints
             : getLinePoints(map, line);
           if (points.length < 2) return [];
           point = pointAndAngleFromPolyline(points, progress);
@@ -794,35 +955,52 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
           occupancy: train.occupancy,
         }];
       });
-
-    return { linePaths, projectedStations, projectedTrains };
   }, [
-    lines,
     lineDestinationFilters,
     lineSelectionMode,
     lineTrainVisibility,
     linesById,
     mapReady,
+    projectedBase.lineGeometryById,
     selectedLines,
-    selectedStationId,
-    stations,
+    stationById,
     trainClock,
     trains,
     viewport.height,
-    viewport.revision,
     viewport.width,
-    viewport.zoom,
   ]);
 
   const selectedStationOverlay = useMemo(() => {
     if (!selectedStationId) return null;
-    return projectedOverlay.projectedStations.find((station) => station.id === selectedStationId) ?? null;
-  }, [projectedOverlay.projectedStations, selectedStationId]);
+    return projectedBase.projectedStations.find((station) => station.id === selectedStationId) ?? null;
+  }, [projectedBase.projectedStations, selectedStationId]);
 
   const hoveredStationOverlay = useMemo(() => {
     if (!hoveredStationId || hoveredStationId === selectedStationId) return null;
-    return projectedOverlay.projectedStations.find((station) => station.id === hoveredStationId) ?? null;
-  }, [hoveredStationId, projectedOverlay.projectedStations, selectedStationId]);
+    return projectedBase.projectedStations.find((station) => station.id === hoveredStationId) ?? null;
+  }, [hoveredStationId, projectedBase.projectedStations, selectedStationId]);
+  const selectedStationAlerts = useMemo(
+    () => incidentsVisible
+      ? getStationRelevantAlerts(
+        selectedStationId ? stationById.get(selectedStationId) ?? null : null,
+        alerts,
+        selectedStationLineId,
+      ).slice(0, 2)
+      : [],
+    [alerts, incidentsVisible, selectedStationId, selectedStationLineId, stationById],
+  );
+  const hoveredStationAlerts = useMemo(
+    () => incidentsVisible
+      ? getStationRelevantAlerts(
+        hoveredStationId ? stationById.get(hoveredStationId) ?? null : null,
+        alerts,
+        hoveredStationId && hoveredLineId && (stationById.get(hoveredStationId)?.lines.includes(hoveredLineId) ?? false)
+          ? hoveredLineId
+          : null,
+      ).slice(0, 2)
+      : [],
+    [alerts, hoveredLineId, hoveredStationId, incidentsVisible, stationById],
+  );
 
   const selectedDeparturesPreview = useMemo(() => {
     if (!selectedStationDepartures?.departures?.length) return [];
@@ -893,25 +1071,25 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
           style={{ width: "100%", height: "100%" }}
         >
           <g id="lines">
-            {projectedOverlay.linePaths.map((line) => (
+            {projectedBase.linePaths.map((line) => (
               <path
                 key={line.id}
                 d={line.d}
-                className={`line-path ${line.muted ? "muted" : ""}${hoveredLineId === line.id ? " is-hovered" : ""}`}
-                data-line-id={line.id}
+                className={`line-path${line.muted ? " muted" : ""}${hoveredLineId === line.lineId ? " is-hovered" : ""}${line.alertSeverity ? ` is-alert is-alert-${line.alertSeverity}` : ""}`}
+                data-line-id={line.lineId}
                 stroke={line.color}
                 style={{ pointerEvents: "auto", cursor: "pointer" }}
-                onMouseEnter={() => setHoveredLineId(line.id)}
+                onMouseEnter={() => setHoveredLineId(line.lineId)}
                 onMouseLeave={() => setHoveredLineId(null)}
-                onFocus={() => setHoveredLineId(line.id)}
+                onFocus={() => setHoveredLineId(line.lineId)}
                 onBlur={() => setHoveredLineId(null)}
-                onClick={(event) => handleLineClick(event, line.id)}
-                onDoubleClick={(event) => handleLineDoubleClick(event, line.id)}
+                onClick={(event) => handleLineClick(event, line.lineId)}
+                onDoubleClick={(event) => handleLineDoubleClick(event, line.lineId)}
               />
             ))}
           </g>
           <g id="stations">
-            {projectedOverlay.projectedStations.map((station) => (
+            {projectedBase.projectedStations.map((station) => (
               <g key={station.id}>
                 {station.isHub && viewport.zoom >= 12.6 ? (
                   <circle
@@ -919,6 +1097,15 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
                     cy={station.y}
                     r={station.selected ? 9 : 7}
                     className={`station-hub${station.muted ? " muted" : ""}${station.selected ? " selected" : ""}`}
+                  />
+                ) : null}
+                {station.alertSeverity ? (
+                  <circle
+                    cx={station.x}
+                    cy={station.y}
+                    r={station.selected ? 8.5 : 7.2}
+                    className={`station-alert-halo is-alert-${station.alertSeverity}${station.muted ? " muted" : ""}`}
+                    style={{ pointerEvents: "none" }}
                   />
                 ) : null}
                 <circle
@@ -984,7 +1171,7 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
             ))}
           </g>
           <g id="trains">
-            {projectedOverlay.projectedTrains.map((train) => (
+            {projectedTrains.map((train) => (
               <g
                 key={train.key}
                 className={`train-marker ${occupancyColorClass(train.occupancy)}`}
@@ -1010,7 +1197,7 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
         </svg>
       ) : null}
       <div className="absolute left-3 top-3 rounded bg-black/40 px-2 py-1 text-xs border border-cyan-500/35">
-        Lines: {lines.length} · Stations: {stations.length} · Trains: {projectedOverlay.projectedTrains.length}
+        Lines: {lines.length} · Stations: {stations.length} · Trains: {projectedTrains.length}
       </div>
       {hoveredStationOverlay ? (
         <div
@@ -1022,6 +1209,9 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
         >
           <div className="map-tooltip-title">{hoveredStationOverlay.name}</div>
           <div className="map-tooltip-lines">{hoveredStationOverlay.lines.join(" · ")}</div>
+          {hoveredStationAlerts.length > 0 ? (
+            <div className="map-tooltip-alerts">{hoveredStationAlerts[0]?.title}</div>
+          ) : null}
           <div className="map-tooltip-hint">Click for live departures</div>
         </div>
       ) : null}
@@ -1054,6 +1244,16 @@ export function MetroMap({ lines, stations, trains }: MetroMapProps) {
               </div>
             ))}
           </div>
+          {selectedStationAlerts.length > 0 ? (
+            <div className="map-station-card-alerts">
+              {selectedStationAlerts.map((alert) => (
+                <div key={alert.id} className={`map-station-card-alert is-${alert.severity}`}>
+                  <span className="map-station-card-alert-title">{alert.title}</span>
+                  <span className="map-station-card-alert-description">{alert.description}</span>
+                </div>
+              ))}
+            </div>
+          ) : null}
         </div>
       ) : null}
       {stations.length === 0 ? <div className="absolute right-3 top-3 text-xs bg-black/40 px-2 py-1 border border-cyan-500/30">No network loaded yet</div> : null}

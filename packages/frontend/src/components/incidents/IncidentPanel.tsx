@@ -2,35 +2,61 @@ import type { ServiceAlert } from "@metrovlc/shared";
 
 type IncidentPanelProps = {
   alerts: ServiceAlert[];
+  totalAlerts: number;
+  selectedStationName: string | null;
+  incidentsVisible: boolean;
+  onToggleVisible: () => void;
 };
 
-function severityClass(severity: ServiceAlert["severity"]) {
-  if (severity === "critical") return "border-red-400/40 bg-red-400/15 text-red-100";
-  if (severity === "warning") return "border-amber-300/45 bg-amber-300/15 text-amber-100";
-  return "border-cyan-300/35 bg-cyan-300/10 text-cyan-100";
-}
-
-export function IncidentPanel({ alerts }: IncidentPanelProps) {
-  if (alerts.length === 0) {
-    return <div className="incident-panel-empty text-xs opacity-70">No active incidents.</div>;
-  }
+export function IncidentPanel({
+  alerts,
+  totalAlerts,
+  selectedStationName,
+  incidentsVisible,
+  onToggleVisible,
+}: IncidentPanelProps) {
+  const title = selectedStationName ? `Incidents for ${selectedStationName}` : "Incidents";
+  const summary = !incidentsVisible
+    ? "Incidents hidden."
+    : selectedStationName
+      ? alerts.length > 0
+        ? `${alerts.length} active incident${alerts.length === 1 ? "" : "s"} for this station context.`
+        : `No active incidents for ${selectedStationName}.`
+      : `${totalAlerts} active incidents across the network. Select a station to inspect them.`;
 
   return (
-    <section className="incident-panel">
-      <h3 className="mb-2 text-sm font-semibold">Active alerts</h3>
-      <ul className="space-y-2 text-xs">
-        {alerts.map((alert) => (
-          <li key={alert.id} className={`rounded border p-2 ${severityClass(alert.severity)}`}>
-            <p className="font-semibold">
-              {alert.source.toUpperCase()} · {alert.title}
-            </p>
-            <p className="opacity-80">{alert.description}</p>
-            {alert.affectedLines.length > 0 ? <p>Lines: {alert.affectedLines.join(", ")}</p> : null}
-            {alert.affectedStations.length > 0 ? <p>Stations: {alert.affectedStations.join(", ")}</p> : null}
-            <p className="text-[10px] opacity-75">{new Date(alert.startTime).toLocaleTimeString()}</p>
-          </li>
-        ))}
-      </ul>
+    <section className={`incident-panel incident-panel-compact${incidentsVisible ? " is-visible" : ""}`}>
+      <div className="incident-panel-header">
+        <h3>{title}</h3>
+        <div className="incident-panel-actions">
+          <span className="incident-count-pill">{totalAlerts}</span>
+          <button
+            type="button"
+            className={`incident-toggle-button${incidentsVisible ? " is-active" : ""}`}
+            onClick={onToggleVisible}
+          >
+            {incidentsVisible ? "Hide" : "Show"}
+          </button>
+        </div>
+      </div>
+      <div className="incident-summary">{summary}</div>
+      <div className="incident-rail" role="list" aria-label={title}>
+        {incidentsVisible && selectedStationName && alerts.length > 0 ? (
+          alerts.map((alert) => (
+            <article
+              key={alert.id}
+              className={`incident-rail-item is-${alert.severity}`}
+              role="listitem"
+              title={`${alert.title} - ${alert.description}`}
+            >
+              <span className="incident-rail-item-title">{alert.title}</span>
+              <span className="incident-rail-item-description">{alert.description}</span>
+            </article>
+          ))
+        ) : (
+          <div className="incident-rail-empty">{selectedStationName ? "No incidents in view." : "Station incidents will appear here."}</div>
+        )}
+      </div>
     </section>
   );
 }

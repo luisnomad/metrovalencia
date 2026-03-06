@@ -7,7 +7,8 @@ import type {
   ServiceAlert,
   WeatherAlert,
   Direction,
-  Occupancy
+  Occupancy,
+  Severity,
 } from "@metrovlc/shared";
 
 export type FgvAction = "info-estacion" | "cargar-alertas" | "planificar-ruta" | "horarios-ruta";
@@ -29,6 +30,7 @@ const POST_HEADERS = {
 };
 
 const TRAM_LINES = new Set(["4", "6", "8", "10"]);
+const FGV_SPANISH_ALERTS_URL = "https://www.metrovalencia.es/es/avisos-e-incidencias/";
 
 function isTlsChainError(error: unknown): boolean {
   if (!(error instanceof Error) || !("cause" in error)) return false;
@@ -72,6 +74,37 @@ async function postWithHttpsFallback(url: string, body: string, headers: Record<
 
     request.on("error", reject);
     request.write(body);
+    request.end();
+  });
+}
+
+async function getTextWithHttpsFallback(url: string) {
+  return new Promise<string>((resolve, reject) => {
+    const target = new URL(url);
+    const request = https.request({
+      protocol: target.protocol,
+      hostname: target.hostname,
+      port: target.port,
+      path: `${target.pathname}${target.search}`,
+      method: "GET",
+      rejectUnauthorized: false,
+    }, (response) => {
+      let payload = "";
+      response.setEncoding("utf8");
+      response.on("data", (chunk) => {
+        payload += chunk;
+      });
+      response.on("end", () => {
+        if ((response.statusCode ?? 500) >= 400) {
+          reject(new Error(`FGV HTTP ${response.statusCode} ${response.statusMessage}`));
+          return;
+        }
+
+        resolve(payload);
+      });
+    });
+
+    request.on("error", reject);
     request.end();
   });
 }
@@ -125,7 +158,18 @@ function decodeHtmlEntities(value: string): string {
     .replace(/&amp;/g, "&")
     .replace(/&quot;/g, "\"")
     .replace(/&#39;/g, "'")
+    .replace(/&aacute;/gi, "a")
+    .replace(/&eacute;/gi, "e")
+    .replace(/&iacute;/gi, "i")
+    .replace(/&oacute;/gi, "o")
+    .replace(/&uacute;/gi, "u")
+    .replace(/&ntilde;/gi, "n")
+    .replace(/&uuml;/gi, "u")
     .trim();
+}
+
+function stripTags(value: string): string {
+  return decodeHtmlEntities(value.replace(/<[^>]+>/g, " ").replace(/\s+/g, " "));
 }
 
 function normalizeLineId(rawLineLabel: string): string {
@@ -171,6 +215,61 @@ function parseStationRealtimeResponse(stationId: string, html: string): StationR
   };
 }
 
+function inferAlertSeverity(title: string, description: string): Severity {
+  const content = `${title} ${description}`.toLowerCase();
+
+  if (/(interrup|interrumpid|supresi|suspendid|sin servicio|servicio interrumpido)/.test(content)) {
+    return "critical";
+  }
+
+  if (/(cierre|aver[ií]a|incidenc|obras|acceso|mantenimiento|reorganizaci[oó]n|retras)/.test(content)) {
+    return "warning";
+  }
+
+  return "info";
+}
+
+function extractAlertLines(sectionHtml: string): string[] {
+  return [...sectionHtml.matchAll(/alt="L[ií]nea\s*([^"]+)"/gi)]
+    .map((match) => normalizeLineId(match[1] ?? ""))
+    .filter((lineId) => lineId !== "unknown");
+}
+
+function parseSpanishAlertsPage(html: string): ServiceAlert[] {
+  const sections = html.split('<section class="linea--aviso-accesibilidad">').slice(1);
+
+  return sections.flatMap((sectionHtml, index) => {
+    const stationMatch = sectionHtml.match(/data-estacion="(\d+)"[^>]*>([^<]+)</i);
+    const detailMatch = sectionHtml.match(/<div class="nombre-estacion c-gris-d">([\s\S]*?)<\/div>/i);
+    if (!stationMatch || !detailMatch) {
+      return [];
+    }
+
+    const stationId = stationMatch[1] ?? "";
+    const stationName = stripTags(stationMatch[2] ?? stationId);
+    const lines = [...new Set(extractAlertLines(sectionHtml))];
+    const detailHtml = detailMatch[1] ?? "";
+    const titleMatch = detailHtml.match(/<span class="c-negro fw--600">\s*([\s\S]*?)\s*<\/span>/i);
+    const title = stripTags(titleMatch?.[1] ?? "").replace(/\s+/g, " ").trim();
+    const description = stripTags(detailHtml.replace(/<span class="c-negro fw--600">[\s\S]*?<\/span>/i, ""))
+      .replace(/\s+/g, " ")
+      .trim();
+    const fallbackTitle = title || description || `Aviso en ${stationName}`;
+    const fallbackDescription = description || fallbackTitle;
+
+    return [{
+      id: `fgv:es:${stationId}:${index}:${fallbackTitle.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      severity: inferAlertSeverity(fallbackTitle, fallbackDescription),
+      title: fallbackTitle,
+      description: fallbackDescription,
+      affectedLines: lines,
+      affectedStations: stationId ? [stationId] : [],
+      startTime: new Date().toISOString(),
+      source: "fgv" as const,
+    }];
+  });
+}
+
 export async function getStationRealtime(stationId: string): Promise<StationRealtimeResponse> {
   try {
     const raw = await postFgv("info-estacion", { id: stationId });
@@ -190,9 +289,27 @@ export async function getStationDepartures(stationId: string): Promise<StationDe
 }
 
 export async function getAlertsFromFgv(): Promise<ServiceAlert[]> {
-  // Dedicated alerts endpoint is rendered in CMS pages; this adapter is a placeholder for future scraping.
-  const _ = await Promise.resolve();
-  return [];
+  try {
+    const html = await fetch(FGV_SPANISH_ALERTS_URL)
+      .then(async (response) => {
+        if (!response.ok) {
+          throw new Error(`FGV alerts HTTP ${response.status} ${response.statusText}`);
+        }
+
+        return response.text();
+      })
+      .catch(async (error) => {
+        if (!isTlsChainError(error)) {
+          throw error;
+        }
+
+        return getTextWithHttpsFallback(FGV_SPANISH_ALERTS_URL);
+      });
+
+    return parseSpanishAlertsPage(html);
+  } catch {
+    return [];
+  }
 }
 
 export function mapWeatherWarningLevel(level: string): WeatherAlert["level"] | null {
