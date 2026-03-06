@@ -1,0 +1,24 @@
+- main [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - heading "Lines" [level=3] [ref=e7]
+        - generic [ref=e8]: 0 available
+      - generic [ref=e9]:
+        - button "All lines on" [ref=e10] [cursor=pointer]
+        - button "All trains on" [ref=e11] [cursor=pointer]
+    - generic [ref=e12]: Select a station from the map to view departures.
+    - generic [ref=e13]: No active incidents.
+    - generic [ref=e15]: No active alerts.
+  - generic [ref=e16]:
+    - generic [ref=e17]:
+      - heading "MetroVLC" [level=1] [ref=e18]
+      - generic [ref=e19]: Loading network...
+      - generic [ref=e20]: 0 lines · 0 stations
+    - generic [ref=e22]:
+      - generic [ref=e24]:
+        - button "Zoom in" [ref=e25] [cursor=pointer]: +
+        - button "Zoom out" [ref=e26] [cursor=pointer]: −
+      - img
+      - generic [ref=e27]: "Lines: 0 · Stations: 0 · Trains: 0"
+      - generic [ref=e28]: No network loaded yet

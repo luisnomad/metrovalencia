@@ -1,0 +1,27 @@
+[     598ms] [ERROR] Access to fetch at 'http://localhost:3001/api/network' from origin 'http://localhost:5174' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5174/:0
+[     599ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:3001/api/network:0
+[     601ms] [ERROR] Access to fetch at 'http://localhost:3001/api/alerts' from origin 'http://localhost:5174' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5174/:0
+[     601ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:3001/api/alerts:0
+[     603ms] [ERROR] Failed to load resource: the server responded with a status of 404 (Not Found) @ http://localhost:5174/favicon.ico:0
+[     647ms] [ERROR] Access to fetch at 'http://localhost:3001/api/alerts' from origin 'http://localhost:5174' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5174/:0
+[     647ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:3001/api/alerts:0
+[     658ms] [ERROR] Access to fetch at 'http://localhost:3001/api/network' from origin 'http://localhost:5174' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5174/:0
+[     658ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:3001/api/network:0
+[    5431ms] [ERROR] Access to fetch at 'http://localhost:3001/api/realtime' from origin 'http://localhost:5174' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5174/:0
+[    5431ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:3001/api/realtime:0
+[    5432ms] [ERROR] Access to fetch at 'http://localhost:3001/api/realtime' from origin 'http://localhost:5174' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5174/:0
+[    5432ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:3001/api/realtime:0
+[   30595ms] [ERROR] Access to fetch at 'http://localhost:3001/api/realtime' from origin 'http://localhost:5174' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource. @ http://localhost:5174/:0
+[   30595ms] [ERROR] Failed to load resource: net::ERR_FAILED @ http://localhost:3001/api/realtime:0
+[   48192ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/network:0
+[   48192ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/alerts:0
+[   48192ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/realtime:0
+[   48194ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/network:0
+[   48194ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/alerts:0
+[   48194ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/realtime:0
+[   48964ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/network:0
+[   48964ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/alerts:0
+[   48964ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/realtime:0
+[   48966ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/network:0
+[   48966ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/alerts:0
+[   48966ms] [ERROR] Failed to load resource: net::ERR_CONNECTION_REFUSED @ http://localhost:3001/api/realtime:0

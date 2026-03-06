@@ -1,0 +1,198 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - heading "MetroVLC" [level=1] [ref=e6]
+      - generic [ref=e7]: LIVE
+      - generic [ref=e8]:
+        - generic [ref=e9]: Direction
+        - combobox [ref=e10]:
+          - option "All" [selected]
+          - option "Inbound"
+          - option "Outbound"
+        - generic [ref=e11]: Lines
+        - generic [ref=e12]:
+          - generic [ref=e13]:
+            - checkbox "L1" [ref=e14]
+            - generic [ref=e17]: L1
+          - generic [ref=e18]:
+            - checkbox "L2" [ref=e19]
+            - generic [ref=e22]: L2
+          - generic [ref=e23]:
+            - checkbox "L3" [ref=e24]
+            - generic [ref=e27]: L3
+          - generic [ref=e28]:
+            - checkbox "L5" [ref=e29]
+            - generic [ref=e32]: L5
+          - generic [ref=e33]:
+            - checkbox "L7" [ref=e34]
+            - generic [ref=e37]: L7
+          - generic [ref=e38]:
+            - checkbox "L9" [ref=e39]
+            - generic [ref=e42]: L9
+          - generic [ref=e43]:
+            - checkbox "T4" [ref=e44]
+            - generic [ref=e47]: T4
+          - generic [ref=e48]:
+            - checkbox "T6" [ref=e49]
+            - generic [ref=e52]: T6
+          - generic [ref=e53]:
+            - checkbox "T8" [ref=e54]
+            - generic [ref=e57]: T8
+          - generic [ref=e58]:
+            - checkbox "T10" [ref=e59]
+            - generic [ref=e62]: T10
+    - generic [ref=e64]:
+      - generic [ref=e66]:
+        - button "Zoom in" [ref=e67] [cursor=pointer]: +
+        - button "Zoom out" [ref=e68] [cursor=pointer]: −
+      - img:
+        - generic:
+          - button [ref=e69] [cursor=pointer]
+          - button [ref=e70] [cursor=pointer]
+          - button [ref=e71] [cursor=pointer]
+          - button [ref=e72] [cursor=pointer]
+          - button [ref=e73] [cursor=pointer]
+          - button [ref=e74] [cursor=pointer]
+          - button [ref=e75] [cursor=pointer]
+          - button [ref=e76] [cursor=pointer]
+          - button [ref=e77] [cursor=pointer]
+          - button [ref=e78] [cursor=pointer]
+          - button [ref=e79] [cursor=pointer]
+          - button [ref=e80] [cursor=pointer]
+          - button [ref=e81] [cursor=pointer]
+          - button [ref=e82] [cursor=pointer]
+          - button [ref=e83] [cursor=pointer]
+          - button [ref=e84] [cursor=pointer]
+          - button [ref=e85] [cursor=pointer]
+          - button [ref=e86] [cursor=pointer]
+          - button [ref=e87] [cursor=pointer]
+          - button [ref=e88] [cursor=pointer]
+          - button [ref=e89] [cursor=pointer]
+          - button [ref=e90] [cursor=pointer]
+          - button [ref=e91] [cursor=pointer]
+          - button [ref=e92] [cursor=pointer]
+          - button [ref=e93] [cursor=pointer]
+          - button [ref=e94] [cursor=pointer]
+          - button [ref=e95] [cursor=pointer]
+          - button [ref=e96] [cursor=pointer]
+          - button [ref=e97] [cursor=pointer]
+          - button [ref=e98] [cursor=pointer]
+          - button [ref=e99] [cursor=pointer]
+          - button [ref=e100] [cursor=pointer]
+          - button [ref=e101] [cursor=pointer]
+          - button [ref=e102] [cursor=pointer]
+          - button [ref=e103] [cursor=pointer]
+          - button [ref=e104] [cursor=pointer]
+          - button [ref=e105] [cursor=pointer]
+          - button [ref=e106] [cursor=pointer]
+          - button [ref=e107] [cursor=pointer]
+          - button [ref=e108] [cursor=pointer]
+          - button [ref=e109] [cursor=pointer]
+          - button [ref=e110] [cursor=pointer]
+          - button [ref=e111] [cursor=pointer]
+          - button [ref=e112] [cursor=pointer]
+          - button [ref=e113] [cursor=pointer]
+          - button [ref=e114] [cursor=pointer]
+          - button [ref=e115] [cursor=pointer]
+          - button [ref=e116] [cursor=pointer]
+          - button [ref=e117] [cursor=pointer]
+          - button [ref=e118] [cursor=pointer]
+          - button [ref=e119] [cursor=pointer]
+          - button [ref=e120] [cursor=pointer]
+          - button [ref=e121] [cursor=pointer]
+          - button [ref=e122] [cursor=pointer]
+          - button [ref=e123] [cursor=pointer]
+          - button [ref=e124] [cursor=pointer]
+          - button [ref=e125] [cursor=pointer]
+          - button [ref=e126] [cursor=pointer]
+          - button [ref=e127] [cursor=pointer]
+          - button [ref=e128] [cursor=pointer]
+          - button [ref=e129] [cursor=pointer]
+          - button [ref=e130] [cursor=pointer]
+          - button [ref=e131] [cursor=pointer]
+          - button [ref=e132] [cursor=pointer]
+          - button [ref=e133] [cursor=pointer]
+          - button [ref=e134] [cursor=pointer]
+          - button [ref=e135] [cursor=pointer]
+          - button [ref=e136] [cursor=pointer]
+          - button [ref=e137] [cursor=pointer]
+          - button [ref=e138] [cursor=pointer]
+          - button [ref=e139] [cursor=pointer]
+          - button [ref=e140] [cursor=pointer]
+          - button [ref=e141] [cursor=pointer]
+          - button [ref=e142] [cursor=pointer]
+          - button [ref=e143] [cursor=pointer]
+          - button [ref=e144] [cursor=pointer]
+          - button [ref=e145] [cursor=pointer]
+          - button [ref=e146] [cursor=pointer]
+          - button [ref=e147] [cursor=pointer]
+          - button [ref=e148] [cursor=pointer]
+          - button [ref=e149] [cursor=pointer]
+          - button [ref=e150] [cursor=pointer]
+          - button [ref=e151] [cursor=pointer]
+          - button [ref=e152] [cursor=pointer]
+          - button [ref=e153] [cursor=pointer]
+          - button [ref=e154] [cursor=pointer]
+          - button [ref=e155] [cursor=pointer]
+          - button [ref=e156] [cursor=pointer]
+          - button [ref=e157] [cursor=pointer]
+          - button [ref=e158] [cursor=pointer]
+          - button [ref=e159] [cursor=pointer]
+          - button [ref=e160] [cursor=pointer]
+          - button [ref=e161] [cursor=pointer]
+          - button [ref=e162] [cursor=pointer]
+          - button [ref=e163] [cursor=pointer]
+          - button [ref=e164] [cursor=pointer]
+          - button [ref=e165] [cursor=pointer]
+          - button [ref=e166] [cursor=pointer]
+          - button [ref=e167] [cursor=pointer]
+          - button [ref=e168] [cursor=pointer]
+          - button [ref=e169] [cursor=pointer]
+          - button [ref=e170] [cursor=pointer]
+          - button [ref=e171] [cursor=pointer]
+          - button [ref=e172] [cursor=pointer]
+          - button [ref=e173] [cursor=pointer]
+          - button [ref=e174] [cursor=pointer]
+          - button [ref=e175] [cursor=pointer]
+          - button [ref=e176] [cursor=pointer]
+          - button [ref=e177] [cursor=pointer]
+          - button [ref=e178] [cursor=pointer]
+          - button [ref=e179] [cursor=pointer]
+          - button [ref=e180] [cursor=pointer]
+          - button [ref=e181] [cursor=pointer]
+          - button [ref=e182] [cursor=pointer]
+          - button [ref=e183] [cursor=pointer]
+          - button [ref=e184] [cursor=pointer]
+          - button [ref=e185] [cursor=pointer]
+          - button [ref=e186] [cursor=pointer]
+          - button [ref=e187] [cursor=pointer]
+          - button [ref=e188] [cursor=pointer]
+          - button [ref=e189] [cursor=pointer]
+          - button [ref=e190] [cursor=pointer]
+          - button [ref=e191] [cursor=pointer]
+          - button [ref=e192] [cursor=pointer]
+          - button [ref=e193] [cursor=pointer]
+          - button [ref=e194] [cursor=pointer]
+          - button [ref=e195] [cursor=pointer]
+          - button [ref=e196] [cursor=pointer]
+          - button [ref=e197] [cursor=pointer]
+          - button [ref=e198] [cursor=pointer]
+          - button [ref=e199] [cursor=pointer]
+          - button [ref=e200] [cursor=pointer]
+          - button [ref=e201] [cursor=pointer]
+          - button [ref=e202] [cursor=pointer]
+          - button [ref=e203] [cursor=pointer]
+          - button [ref=e204] [cursor=pointer]
+          - button [ref=e205] [cursor=pointer]
+          - button [ref=e206] [cursor=pointer]
+          - button [ref=e207] [cursor=pointer]
+          - button [ref=e208] [cursor=pointer]
+          - button [ref=e209] [cursor=pointer]
+          - button [ref=e210] [cursor=pointer]
+          - button [ref=e211] [cursor=pointer]
+          - button [ref=e212] [cursor=pointer]
+      - generic [ref=e213]: "Lines: 10 · Stations: 144"
+  - complementary [ref=e214]:
+    - generic [ref=e215]: Select a station from the map to view departures.
+    - generic [ref=e216]: No active incidents.
+    - generic [ref=e218]: No active alerts.

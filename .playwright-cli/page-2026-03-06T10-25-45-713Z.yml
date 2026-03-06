@@ -1,0 +1,278 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - heading "MetroVLC" [level=1] [ref=e6]
+      - generic [ref=e7]: LIVE
+      - generic [ref=e8]: 10 lines · 144 stations
+    - generic [ref=e10]:
+      - generic [ref=e12]:
+        - button "Zoom in" [ref=e13] [cursor=pointer]: +
+        - button "Zoom out" [ref=e14] [cursor=pointer]: −
+      - img:
+        - generic:
+          - button "València Sud" [ref=e15] [cursor=pointer]
+          - button "Paiporta" [ref=e16] [cursor=pointer]
+          - button "Picanya" [ref=e17] [cursor=pointer]
+          - button "Torrent" [ref=e18] [cursor=pointer]
+          - button "Col·legi El Vedat" [ref=e19] [cursor=pointer]
+          - button "Realón" [ref=e20] [cursor=pointer]
+          - button "Sant Ramon" [ref=e21] [cursor=pointer]
+          - button "Picassent" [ref=e22] [cursor=pointer]
+          - button "Omet" [ref=e23] [cursor=pointer]
+          - button "Espioca" [ref=e24] [cursor=pointer]
+          - button "Font Almaguer" [ref=e25] [cursor=pointer]
+          - button "Alginet" [ref=e26] [cursor=pointer]
+          - button "Ausiàs March" [ref=e27] [cursor=pointer]
+          - button "Carlet" [ref=e28] [cursor=pointer]
+          - button "Benimodo" [ref=e29] [cursor=pointer]
+          - button "L'Alcúdia" [ref=e30] [cursor=pointer]
+          - button "Montortal" [ref=e31] [cursor=pointer]
+          - button "Massalavés" [ref=e32] [cursor=pointer]
+          - button "Alberic" [ref=e33] [cursor=pointer]
+          - button "Castelló" [ref=e34] [cursor=pointer]
+          - button "Empalme" [ref=e35] [cursor=pointer]
+          - button "Beniferri" [ref=e36] [cursor=pointer]
+          - button "Campanar" [ref=e37] [cursor=pointer]
+          - button "Túria" [ref=e38] [cursor=pointer]
+          - button "Àngel Guimerà" [ref=e39] [cursor=pointer]
+          - button "Pl. Espanya" [ref=e40] [cursor=pointer]
+          - button "Jesús" [ref=e41] [cursor=pointer]
+          - button "Patraix" [ref=e42] [cursor=pointer]
+          - button "Safranar" [ref=e43] [cursor=pointer]
+          - button "Sant Isidre" [ref=e44] [cursor=pointer]
+          - button "Bétera" [ref=e45] [cursor=pointer]
+          - button "Horta Vella" [ref=e46] [cursor=pointer]
+          - button "Masies" [ref=e47] [cursor=pointer]
+          - button "Seminari - CEU" [ref=e48] [cursor=pointer]
+          - button "Moncada - Alfara" [ref=e49] [cursor=pointer]
+          - button "Massarrojos" [ref=e50] [cursor=pointer]
+          - button "Rocafort" [ref=e51] [cursor=pointer]
+          - button "Godella" [ref=e52] [cursor=pointer]
+          - button "Burjassot - Godella" [ref=e53] [cursor=pointer]
+          - button "Burjassot" [ref=e54] [cursor=pointer]
+          - button "Torrent Avinguda" [ref=e55] [cursor=pointer]
+          - button "Paterna" [ref=e56] [cursor=pointer]
+          - button "Campament" [ref=e57] [cursor=pointer]
+          - button "Les Carolines - Fira" [ref=e58] [cursor=pointer]
+          - button "Benimàmet" [ref=e59] [cursor=pointer]
+          - button "Cantereria" [ref=e60] [cursor=pointer]
+          - button "Llíria" [ref=e61] [cursor=pointer]
+          - button "Benaguasil" [ref=e62] [cursor=pointer]
+          - button "Fondo de Benaguasil" [ref=e63] [cursor=pointer]
+          - button "La Pobla de Vallbona" [ref=e64] [cursor=pointer]
+          - button "Gallipont - Torre del Virrei" [ref=e65] [cursor=pointer]
+          - button "L'Eliana" [ref=e66] [cursor=pointer]
+          - button "Montesol" [ref=e67] [cursor=pointer]
+          - generic:
+            - button "El Clot" [active] [ref=e68] [cursor=pointer]
+            - generic: El Clot
+          - button "Entrepins" [ref=e69] [cursor=pointer]
+          - button "La Vallesa" [ref=e70] [cursor=pointer]
+          - button "La Canyada" [ref=e71] [cursor=pointer]
+          - button "Font del Barranc" [ref=e72] [cursor=pointer]
+          - button "Fuente del Jarro" [ref=e73] [cursor=pointer]
+          - button "Santa Rita" [ref=e74] [cursor=pointer]
+          - button "Machado" [ref=e75] [cursor=pointer]
+          - button "Benimaclet" [ref=e76] [cursor=pointer]
+          - button "Facultats - Manuel Broseta" [ref=e77] [cursor=pointer]
+          - button "Alameda" [ref=e78] [cursor=pointer]
+          - button "Colón" [ref=e79] [cursor=pointer]
+          - button "Xàtiva" [ref=e80] [cursor=pointer]
+          - button "Av. del Cid" [ref=e81] [cursor=pointer]
+          - button "Nou d'Octubre" [ref=e82] [cursor=pointer]
+          - button "Mislata" [ref=e83] [cursor=pointer]
+          - button "Mislata Almassil" [ref=e84] [cursor=pointer]
+          - button "Faitanar" [ref=e85] [cursor=pointer]
+          - button "Quart de Poblet" [ref=e86] [cursor=pointer]
+          - button "Salt de l'Aigua" [ref=e87] [cursor=pointer]
+          - button "Manises" [ref=e88] [cursor=pointer]
+          - button "Roses" [ref=e89] [cursor=pointer]
+          - button "Aeroport" [ref=e90] [cursor=pointer]
+          - button "Rafelbunyol" [ref=e91] [cursor=pointer]
+          - button "La Pobla de Farnals" [ref=e92] [cursor=pointer]
+          - button "Massamagrell" [ref=e93] [cursor=pointer]
+          - button "Museros" [ref=e94] [cursor=pointer]
+          - button "Albalat dels Sorells" [ref=e95] [cursor=pointer]
+          - button "Foios" [ref=e96] [cursor=pointer]
+          - button "Meliana" [ref=e97] [cursor=pointer]
+          - button "Almàssera" [ref=e98] [cursor=pointer]
+          - button "Alboraia Peris Aragó" [ref=e99] [cursor=pointer]
+          - button "Alboraia Palmaret" [ref=e100] [cursor=pointer]
+          - button "Marítim" [ref=e101] [cursor=pointer]
+          - button "Ayora" [ref=e102] [cursor=pointer]
+          - button "Amistat" [ref=e103] [cursor=pointer]
+          - button "Aragó" [ref=e104] [cursor=pointer]
+          - button "Bailén" [ref=e105] [cursor=pointer]
+          - button "La Cova" [ref=e106] [cursor=pointer]
+          - button "La Presa" [ref=e107] [cursor=pointer]
+          - button "València la Vella" [ref=e108] [cursor=pointer]
+          - button "Masia de Traver" [ref=e109] [cursor=pointer]
+          - button "Riba-roja de Túria" [ref=e110] [cursor=pointer]
+          - button "Beteró" [ref=e111] [cursor=pointer]
+          - button "Tarongers - Ernest Lluch" [ref=e112] [cursor=pointer]
+          - button "La Carrasca" [ref=e113] [cursor=pointer]
+          - button "Universitat Politècnica" [ref=e114] [cursor=pointer]
+          - button "Vicente Zaragozá" [ref=e115] [cursor=pointer]
+          - button "Trinitat" [ref=e116] [cursor=pointer]
+          - button "Pont de Fusta" [ref=e117] [cursor=pointer]
+          - button "Sagunt" [ref=e118] [cursor=pointer]
+          - button "Reus" [ref=e119] [cursor=pointer]
+          - button "Marxalenes" [ref=e120] [cursor=pointer]
+          - button "Trànsits" [ref=e121] [cursor=pointer]
+          - button "Benicalap" [ref=e122] [cursor=pointer]
+          - button "Garbí" [ref=e123] [cursor=pointer]
+          - button "Florista" [ref=e124] [cursor=pointer]
+          - button "Palau de Congressos" [ref=e125] [cursor=pointer]
+          - button "La Granja" [ref=e126] [cursor=pointer]
+          - button "Sant Joan" [ref=e127] [cursor=pointer]
+          - button "Campus" [ref=e128] [cursor=pointer]
+          - button "Vicent Andrés Estellés" [ref=e129] [cursor=pointer]
+          - button "Dr. Lluch" [ref=e130] [cursor=pointer]
+          - button "Cabanyal" [ref=e131] [cursor=pointer]
+          - button "La Cadena" [ref=e132] [cursor=pointer]
+          - button "À Punt" [ref=e133] [cursor=pointer]
+          - button "Parc Científic" [ref=e134] [cursor=pointer]
+          - button "Tomás y Valiente" [ref=e135] [cursor=pointer]
+          - button "La Coma" [ref=e136] [cursor=pointer]
+          - button "Mas del Rosari" [ref=e137] [cursor=pointer]
+          - button "Alfauir" [ref=e138] [cursor=pointer]
+          - button "Orriols" [ref=e139] [cursor=pointer]
+          - button "Estadi Ciutat de València" [ref=e140] [cursor=pointer]
+          - button "Sant Miquel dels Reis" [ref=e141] [cursor=pointer]
+          - button "Tossal del Rei" [ref=e142] [cursor=pointer]
+          - button "Ll. Llarga - Terramelar" [ref=e143] [cursor=pointer]
+          - button "Francesc Cubells" [ref=e144] [cursor=pointer]
+          - button "Grau - La Marina" [ref=e145] [cursor=pointer]
+          - button "Canyamelar" [ref=e146] [cursor=pointer]
+          - button "Neptú" [ref=e147] [cursor=pointer]
+          - button "Platja Malva-rosa" [ref=e148] [cursor=pointer]
+          - button "Platja les Arenes" [ref=e149] [cursor=pointer]
+          - button "Alacant" [ref=e150] [cursor=pointer]
+          - button "Russafa" [ref=e151] [cursor=pointer]
+          - button "Amado Granell - Montolivet" [ref=e152] [cursor=pointer]
+          - button "Quatre Carreres" [ref=e153] [cursor=pointer]
+          - button "Ciutat Arts i Ciències - Justícia" [ref=e154] [cursor=pointer]
+          - button "Oceanogràfic" [ref=e155] [cursor=pointer]
+          - button "Moreres" [ref=e156] [cursor=pointer]
+          - button "Natzaret" [ref=e157] [cursor=pointer]
+          - button "Fira València" [ref=e158] [cursor=pointer]
+      - generic [ref=e159]: "Lines: 10 · Stations: 144 · Trains: 422"
+      - generic [ref=e250]:
+        - generic [ref=e251]:
+          - generic [ref=e252]: El Clot
+          - button "Close" [ref=e253] [cursor=pointer]
+        - generic [ref=e254]: L2
+        - generic [ref=e255]:
+          - generic [ref=e256]:
+            - generic [ref=e257]: L2
+            - generic [ref=e258]: Torrent Avinguda
+            - generic [ref=e259]: 2 min
+          - generic [ref=e260]:
+            - generic [ref=e261]: L2
+            - generic [ref=e262]: Llíria
+            - generic [ref=e263]: 17 min
+          - generic [ref=e264]:
+            - generic [ref=e265]: L2
+            - generic [ref=e266]: Torrent Avinguda
+            - generic [ref=e267]: 29 min
+  - complementary [ref=e160]:
+    - generic [ref=e161]:
+      - generic [ref=e162]:
+        - heading "Lines" [level=3] [ref=e163]
+        - generic [ref=e164]: 10 available
+      - generic [ref=e165]:
+        - generic [ref=e166]:
+          - button "L1" [ref=e167] [cursor=pointer]:
+            - generic [ref=e169]: L1
+          - generic [ref=e170]:
+            - button "Trains on" [ref=e171] [cursor=pointer]
+            - button "Zoom" [ref=e172] [cursor=pointer]
+            - button "Both ways" [ref=e173] [cursor=pointer]
+        - generic [ref=e174]:
+          - button "L2" [ref=e175] [cursor=pointer]:
+            - generic [ref=e177]: L2
+          - generic [ref=e178]:
+            - button "Trains on" [ref=e179] [cursor=pointer]
+            - button "Zoom" [ref=e180] [cursor=pointer]
+            - button "Both ways" [ref=e181] [cursor=pointer]
+        - generic [ref=e182]:
+          - button "L3" [ref=e183] [cursor=pointer]:
+            - generic [ref=e185]: L3
+          - generic [ref=e186]:
+            - button "Trains on" [ref=e187] [cursor=pointer]
+            - button "Zoom" [ref=e188] [cursor=pointer]
+            - button "Both ways" [ref=e189] [cursor=pointer]
+        - generic [ref=e190]:
+          - button "L5" [ref=e191] [cursor=pointer]:
+            - generic [ref=e193]: L5
+          - generic [ref=e194]:
+            - button "Trains on" [ref=e195] [cursor=pointer]
+            - button "Zoom" [ref=e196] [cursor=pointer]
+            - button "Both ways" [ref=e197] [cursor=pointer]
+        - generic [ref=e198]:
+          - button "L7" [ref=e199] [cursor=pointer]:
+            - generic [ref=e201]: L7
+          - generic [ref=e202]:
+            - button "Trains on" [ref=e203] [cursor=pointer]
+            - button "Zoom" [ref=e204] [cursor=pointer]
+            - button "Both ways" [ref=e205] [cursor=pointer]
+        - generic [ref=e206]:
+          - button "L9" [ref=e207] [cursor=pointer]:
+            - generic [ref=e209]: L9
+          - generic [ref=e210]:
+            - button "Trains on" [ref=e211] [cursor=pointer]
+            - button "Zoom" [ref=e212] [cursor=pointer]
+            - button "Both ways" [ref=e213] [cursor=pointer]
+        - generic [ref=e214]:
+          - button "T4" [ref=e215] [cursor=pointer]:
+            - generic [ref=e217]: T4
+          - generic [ref=e218]:
+            - button "Trains on" [ref=e219] [cursor=pointer]
+            - button "Zoom" [ref=e220] [cursor=pointer]
+            - button "Both ways" [ref=e221] [cursor=pointer]
+        - generic [ref=e222]:
+          - button "T6" [ref=e223] [cursor=pointer]:
+            - generic [ref=e225]: T6
+          - generic [ref=e226]:
+            - button "Trains on" [ref=e227] [cursor=pointer]
+            - button "Zoom" [ref=e228] [cursor=pointer]
+            - button "Both ways" [ref=e229] [cursor=pointer]
+        - generic [ref=e230]:
+          - button "T8" [ref=e231] [cursor=pointer]:
+            - generic [ref=e233]: T8
+          - generic [ref=e234]:
+            - button "Trains on" [ref=e235] [cursor=pointer]
+            - button "Zoom" [ref=e236] [cursor=pointer]
+            - button "Both ways" [ref=e237] [cursor=pointer]
+        - generic [ref=e238]:
+          - button "T10" [ref=e239] [cursor=pointer]:
+            - generic [ref=e241]: T10
+          - generic [ref=e242]:
+            - button "Trains on" [ref=e243] [cursor=pointer]
+            - button "Zoom" [ref=e244] [cursor=pointer]
+            - button "Both ways" [ref=e245] [cursor=pointer]
+    - generic [ref=e246]:
+      - heading "El Clot departures" [level=2] [ref=e268]
+      - generic [ref=e269]:
+        - generic [ref=e270]:
+          - generic [ref=e271]: L2
+          - generic [ref=e272]: Torrent Avinguda
+          - generic [ref=e273]: 1:59
+          - generic [ref=e274]: ▓▓░░
+        - generic [ref=e275]:
+          - generic [ref=e276]: L2
+          - generic [ref=e277]: Llíria
+          - generic [ref=e278]: 16:59
+          - generic [ref=e279]: ▓▓░░
+        - generic [ref=e280]:
+          - generic [ref=e281]: L2
+          - generic [ref=e282]: Torrent Avinguda
+          - generic [ref=e283]: 28:59
+          - generic [ref=e284]: ▓▓░░
+        - generic [ref=e285]:
+          - generic [ref=e286]: L2
+          - generic [ref=e287]: Llíria
+          - generic [ref=e288]: 47:59
+          - generic [ref=e289]: ▓▓░░
+    - generic [ref=e247]: No active incidents.
+    - generic [ref=e249]: No active alerts.

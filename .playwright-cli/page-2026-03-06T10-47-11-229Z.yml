@@ -1,0 +1,259 @@
+- main [ref=e3]:
+  - complementary [ref=e4]:
+    - generic [ref=e5]:
+      - generic [ref=e6]:
+        - heading "Lines" [level=3] [ref=e7]
+        - generic [ref=e8]: 10 available
+      - generic [ref=e9]:
+        - button "All lines on" [ref=e10] [cursor=pointer]
+        - button "All trains on" [ref=e11] [cursor=pointer]
+      - generic [ref=e12]:
+        - generic [ref=e13]:
+          - button "L1" [ref=e14] [cursor=pointer]:
+            - generic [ref=e16]: L1
+          - button "Destination Bétera / Castelló / Picassent / Seminari - CEU / Torrent" [ref=e273] [cursor=pointer]:
+            - generic [ref=e18]: Destination
+            - generic [ref=e19]: Bétera / Castelló / Picassent / Seminari - CEU / Torrent
+          - generic [ref=e20]:
+            - button "Trains on" [ref=e21] [cursor=pointer]
+            - button "Zoom" [ref=e22] [cursor=pointer]
+        - generic [ref=e23]:
+          - button "L2" [ref=e24] [cursor=pointer]:
+            - generic [ref=e26]: L2
+          - button "Destination Llíria / Paterna / Torrent Avinguda" [ref=e274] [cursor=pointer]:
+            - generic [ref=e28]: Destination
+            - generic [ref=e29]: Llíria / Paterna / Torrent Avinguda
+          - generic [ref=e30]:
+            - button "Trains on" [ref=e31] [cursor=pointer]
+            - button "Zoom" [ref=e32] [cursor=pointer]
+        - generic [ref=e33]:
+          - button "L3" [ref=e34] [cursor=pointer]:
+            - generic [ref=e36]: L3
+          - button "Destination Aeroport / Rafelbunyol" [ref=e275] [cursor=pointer]:
+            - generic [ref=e38]: Destination
+            - generic [ref=e39]: Aeroport / Rafelbunyol
+          - generic [ref=e40]:
+            - button "Trains on" [ref=e41] [cursor=pointer]
+            - button "Zoom" [ref=e42] [cursor=pointer]
+        - generic [ref=e43]:
+          - button "L5" [ref=e44] [cursor=pointer]:
+            - generic [ref=e46]: L5
+          - button "Destination Aeroport / Marítim" [ref=e276] [cursor=pointer]:
+            - generic [ref=e48]: Destination
+            - generic [ref=e49]: Aeroport / Marítim
+          - generic [ref=e50]:
+            - button "Trains on" [ref=e51] [cursor=pointer]
+            - button "Zoom" [ref=e52] [cursor=pointer]
+        - generic [ref=e53]:
+          - button "L7" [ref=e54] [cursor=pointer]:
+            - generic [ref=e56]: L7
+          - button "Destination Marítim / Torrent Avinguda" [ref=e277] [cursor=pointer]:
+            - generic [ref=e58]: Destination
+            - generic [ref=e59]: Marítim / Torrent Avinguda
+          - generic [ref=e60]:
+            - button "Trains on" [ref=e61] [cursor=pointer]
+            - button "Zoom" [ref=e62] [cursor=pointer]
+        - generic [ref=e63]:
+          - button "L9" [ref=e64] [cursor=pointer]:
+            - generic [ref=e66]: L9
+          - button "Destination Alboraia Peris Aragó / Av. del Cid / Riba-roja de Túria" [ref=e278] [cursor=pointer]:
+            - generic [ref=e68]: Destination
+            - generic [ref=e69]: Alboraia Peris Aragó / Av. del Cid / Riba-roja de Túria
+          - generic [ref=e70]:
+            - button "Trains on" [ref=e71] [cursor=pointer]
+            - button "Zoom" [active] [ref=e72] [cursor=pointer]
+        - generic [ref=e73]:
+          - button "T4" [ref=e74] [cursor=pointer]:
+            - generic [ref=e76]: T4
+          - button "Destination DR. LLUCH / EMPALME / LL. LLARGA T. / MAS DEL ROSARI / V.A.ESTELLES" [ref=e279] [cursor=pointer]:
+            - generic [ref=e78]: Destination
+            - generic [ref=e79]: DR. LLUCH / EMPALME / LL. LLARGA T. / MAS DEL ROSARI / V.A.ESTELLES
+          - generic [ref=e80]:
+            - button "Trains on" [ref=e81] [cursor=pointer]
+            - button "Zoom" [ref=e82] [cursor=pointer]
+        - generic [ref=e83]:
+          - button "T6" [ref=e84] [cursor=pointer]:
+            - generic [ref=e86]: T6
+          - button "Destination MARITIM / TARONGERS / TOSSAL DEL REI" [ref=e280] [cursor=pointer]:
+            - generic [ref=e88]: Destination
+            - generic [ref=e89]: MARITIM / TARONGERS / TOSSAL DEL REI
+          - generic [ref=e90]:
+            - button "Trains on" [ref=e91] [cursor=pointer]
+            - button "Zoom" [ref=e92] [cursor=pointer]
+        - generic [ref=e93]:
+          - button "T8" [ref=e94] [cursor=pointer]:
+            - generic [ref=e96]: T8
+          - button "Destination MARITIM / NEPTU" [ref=e281] [cursor=pointer]:
+            - generic [ref=e98]: Destination
+            - generic [ref=e99]: MARITIM / NEPTU
+          - generic [ref=e100]:
+            - button "Trains on" [ref=e101] [cursor=pointer]
+            - button "Zoom" [ref=e102] [cursor=pointer]
+        - generic [ref=e103]:
+          - button "T10" [ref=e104] [cursor=pointer]:
+            - generic [ref=e106]: T10
+          - button "Destination Alacant / Ciutat Arts i Ciències - Justícia / Natzaret" [ref=e282] [cursor=pointer]:
+            - generic [ref=e108]: Destination
+            - generic [ref=e109]: Alacant / Ciutat Arts i Ciències - Justícia / Natzaret
+          - generic [ref=e110]:
+            - button "Trains on" [ref=e111] [cursor=pointer]
+            - button "Zoom" [ref=e112] [cursor=pointer]
+    - generic [ref=e113]: Select a station from the map to view departures.
+    - generic [ref=e114]: No active incidents.
+    - generic [ref=e116]: No active alerts.
+  - generic [ref=e117]:
+    - generic [ref=e118]:
+      - heading "MetroVLC" [level=1] [ref=e119]
+      - generic [ref=e120]: LIVE
+      - generic [ref=e121]: 10 lines · 144 stations
+    - generic [ref=e123]:
+      - generic [ref=e125]:
+        - button "Zoom in" [ref=e126] [cursor=pointer]: +
+        - button "Zoom out" [ref=e127] [cursor=pointer]: −
+      - img:
+        - generic:
+          - button "València Sud" [ref=e128] [cursor=pointer]
+          - button "Paiporta" [ref=e129] [cursor=pointer]
+          - button "Picanya" [ref=e130] [cursor=pointer]
+          - button "Torrent" [ref=e131] [cursor=pointer]
+          - button "Col·legi El Vedat" [ref=e132] [cursor=pointer]
+          - button "Realón" [ref=e133] [cursor=pointer]
+          - button "Sant Ramon" [ref=e134] [cursor=pointer]
+          - button "Picassent" [ref=e135] [cursor=pointer]
+          - button "Omet" [ref=e136] [cursor=pointer]
+          - button "Espioca" [ref=e137] [cursor=pointer]
+          - button "Font Almaguer" [ref=e138] [cursor=pointer]
+          - button "Alginet" [ref=e139] [cursor=pointer]
+          - button "Ausiàs March" [ref=e140] [cursor=pointer]
+          - button "Carlet" [ref=e141] [cursor=pointer]
+          - button "Benimodo" [ref=e142] [cursor=pointer]
+          - button "L'Alcúdia" [ref=e143] [cursor=pointer]
+          - button "Montortal" [ref=e144] [cursor=pointer]
+          - button "Massalavés" [ref=e145] [cursor=pointer]
+          - button "Alberic" [ref=e146] [cursor=pointer]
+          - button "Castelló" [ref=e147] [cursor=pointer]
+          - button "Empalme" [ref=e148] [cursor=pointer]
+          - button "Beniferri" [ref=e149] [cursor=pointer]
+          - button "Campanar" [ref=e150] [cursor=pointer]
+          - button "Túria" [ref=e151] [cursor=pointer]
+          - button "Àngel Guimerà" [ref=e152] [cursor=pointer]
+          - button "Pl. Espanya" [ref=e153] [cursor=pointer]
+          - button "Jesús" [ref=e154] [cursor=pointer]
+          - button "Patraix" [ref=e155] [cursor=pointer]
+          - button "Safranar" [ref=e156] [cursor=pointer]
+          - button "Sant Isidre" [ref=e157] [cursor=pointer]
+          - button "Bétera" [ref=e158] [cursor=pointer]
+          - button "Horta Vella" [ref=e159] [cursor=pointer]
+          - button "Masies" [ref=e160] [cursor=pointer]
+          - button "Seminari - CEU" [ref=e161] [cursor=pointer]
+          - button "Moncada - Alfara" [ref=e162] [cursor=pointer]
+          - button "Massarrojos" [ref=e163] [cursor=pointer]
+          - button "Rocafort" [ref=e164] [cursor=pointer]
+          - button "Godella" [ref=e165] [cursor=pointer]
+          - button "Burjassot - Godella" [ref=e166] [cursor=pointer]
+          - button "Burjassot" [ref=e167] [cursor=pointer]
+          - button "Torrent Avinguda" [ref=e168] [cursor=pointer]
+          - button "Paterna" [ref=e169] [cursor=pointer]
+          - button "Campament" [ref=e170] [cursor=pointer]
+          - button "Les Carolines - Fira" [ref=e171] [cursor=pointer]
+          - button "Benimàmet" [ref=e172] [cursor=pointer]
+          - button "Cantereria" [ref=e173] [cursor=pointer]
+          - button "Llíria" [ref=e174] [cursor=pointer]
+          - button "Benaguasil" [ref=e175] [cursor=pointer]
+          - button "Fondo de Benaguasil" [ref=e176] [cursor=pointer]
+          - button "La Pobla de Vallbona" [ref=e177] [cursor=pointer]
+          - button "Gallipont - Torre del Virrei" [ref=e178] [cursor=pointer]
+          - button "L'Eliana" [ref=e179] [cursor=pointer]
+          - button "Montesol" [ref=e180] [cursor=pointer]
+          - button "El Clot" [ref=e181] [cursor=pointer]
+          - button "Entrepins" [ref=e182] [cursor=pointer]
+          - button "La Vallesa" [ref=e183] [cursor=pointer]
+          - button "La Canyada" [ref=e184] [cursor=pointer]
+          - button "Font del Barranc" [ref=e185] [cursor=pointer]
+          - button "Fuente del Jarro" [ref=e186] [cursor=pointer]
+          - button "Santa Rita" [ref=e187] [cursor=pointer]
+          - button "Machado" [ref=e188] [cursor=pointer]
+          - button "Benimaclet" [ref=e189] [cursor=pointer]
+          - button "Facultats - Manuel Broseta" [ref=e190] [cursor=pointer]
+          - button "Alameda" [ref=e191] [cursor=pointer]
+          - button "Colón" [ref=e192] [cursor=pointer]
+          - button "Xàtiva" [ref=e193] [cursor=pointer]
+          - button "Av. del Cid" [ref=e194] [cursor=pointer]
+          - button "Nou d'Octubre" [ref=e195] [cursor=pointer]
+          - button "Mislata" [ref=e196] [cursor=pointer]
+          - button "Mislata Almassil" [ref=e197] [cursor=pointer]
+          - button "Faitanar" [ref=e198] [cursor=pointer]
+          - button "Quart de Poblet" [ref=e199] [cursor=pointer]
+          - button "Salt de l'Aigua" [ref=e200] [cursor=pointer]
+          - button "Manises" [ref=e201] [cursor=pointer]
+          - button "Roses" [ref=e202] [cursor=pointer]
+          - button "Aeroport" [ref=e203] [cursor=pointer]
+          - button "Rafelbunyol" [ref=e204] [cursor=pointer]
+          - button "La Pobla de Farnals" [ref=e205] [cursor=pointer]
+          - button "Massamagrell" [ref=e206] [cursor=pointer]
+          - button "Museros" [ref=e207] [cursor=pointer]
+          - button "Albalat dels Sorells" [ref=e208] [cursor=pointer]
+          - button "Foios" [ref=e209] [cursor=pointer]
+          - button "Meliana" [ref=e210] [cursor=pointer]
+          - button "Almàssera" [ref=e211] [cursor=pointer]
+          - button "Alboraia Peris Aragó" [ref=e212] [cursor=pointer]
+          - button "Alboraia Palmaret" [ref=e213] [cursor=pointer]
+          - button "Marítim" [ref=e214] [cursor=pointer]
+          - button "Ayora" [ref=e215] [cursor=pointer]
+          - button "Amistat" [ref=e216] [cursor=pointer]
+          - button "Aragó" [ref=e217] [cursor=pointer]
+          - button "Bailén" [ref=e218] [cursor=pointer]
+          - button "La Cova" [ref=e219] [cursor=pointer]
+          - button "La Presa" [ref=e220] [cursor=pointer]
+          - button "València la Vella" [ref=e221] [cursor=pointer]
+          - button "Masia de Traver" [ref=e222] [cursor=pointer]
+          - button "Riba-roja de Túria" [ref=e223] [cursor=pointer]
+          - button "Beteró" [ref=e224] [cursor=pointer]
+          - button "Tarongers - Ernest Lluch" [ref=e225] [cursor=pointer]
+          - button "La Carrasca" [ref=e226] [cursor=pointer]
+          - button "Universitat Politècnica" [ref=e227] [cursor=pointer]
+          - button "Vicente Zaragozá" [ref=e228] [cursor=pointer]
+          - button "Trinitat" [ref=e229] [cursor=pointer]
+          - button "Pont de Fusta" [ref=e230] [cursor=pointer]
+          - button "Sagunt" [ref=e231] [cursor=pointer]
+          - button "Reus" [ref=e232] [cursor=pointer]
+          - button "Marxalenes" [ref=e233] [cursor=pointer]
+          - button "Trànsits" [ref=e234] [cursor=pointer]
+          - button "Benicalap" [ref=e235] [cursor=pointer]
+          - button "Garbí" [ref=e236] [cursor=pointer]
+          - button "Florista" [ref=e237] [cursor=pointer]
+          - button "Palau de Congressos" [ref=e238] [cursor=pointer]
+          - button "La Granja" [ref=e239] [cursor=pointer]
+          - button "Sant Joan" [ref=e240] [cursor=pointer]
+          - button "Campus" [ref=e241] [cursor=pointer]
+          - button "Vicent Andrés Estellés" [ref=e242] [cursor=pointer]
+          - button "Dr. Lluch" [ref=e243] [cursor=pointer]
+          - button "Cabanyal" [ref=e244] [cursor=pointer]
+          - button "La Cadena" [ref=e245] [cursor=pointer]
+          - button "À Punt" [ref=e246] [cursor=pointer]
+          - button "Parc Científic" [ref=e247] [cursor=pointer]
+          - button "Tomás y Valiente" [ref=e248] [cursor=pointer]
+          - button "La Coma" [ref=e249] [cursor=pointer]
+          - button "Mas del Rosari" [ref=e250] [cursor=pointer]
+          - button "Alfauir" [ref=e251] [cursor=pointer]
+          - button "Orriols" [ref=e252] [cursor=pointer]
+          - button "Estadi Ciutat de València" [ref=e253] [cursor=pointer]
+          - button "Sant Miquel dels Reis" [ref=e254] [cursor=pointer]
+          - button "Tossal del Rei" [ref=e255] [cursor=pointer]
+          - button "Ll. Llarga - Terramelar" [ref=e256] [cursor=pointer]
+          - button "Francesc Cubells" [ref=e257] [cursor=pointer]
+          - button "Grau - La Marina" [ref=e258] [cursor=pointer]
+          - button "Canyamelar" [ref=e259] [cursor=pointer]
+          - button "Neptú" [ref=e260] [cursor=pointer]
+          - button "Platja Malva-rosa" [ref=e261] [cursor=pointer]
+          - button "Platja les Arenes" [ref=e262] [cursor=pointer]
+          - button "Alacant" [ref=e263] [cursor=pointer]
+          - button "Russafa" [ref=e264] [cursor=pointer]
+          - button "Amado Granell - Montolivet" [ref=e265] [cursor=pointer]
+          - button "Quatre Carreres" [ref=e266] [cursor=pointer]
+          - button "Ciutat Arts i Ciències - Justícia" [ref=e267] [cursor=pointer]
+          - button "Oceanogràfic" [ref=e268] [cursor=pointer]
+          - button "Moreres" [ref=e269] [cursor=pointer]
+          - button "Natzaret" [ref=e270] [cursor=pointer]
+          - button "Fira València" [ref=e271] [cursor=pointer]
+      - generic [ref=e272]: "Lines: 10 · Stations: 144 · Trains: 458"

@@ -1,0 +1,494 @@
+- main [ref=e3]:
+  - generic [ref=e4]:
+    - generic [ref=e5]:
+      - heading "MetroVLC" [level=1] [ref=e6]
+      - generic [ref=e7]: LIVE
+      - generic [ref=e8]:
+        - generic [ref=e9]: Direction
+        - combobox [ref=e10]:
+          - option "All" [selected]
+          - option "Inbound"
+          - option "Outbound"
+        - generic [ref=e11]: Lines
+        - generic [ref=e12]:
+          - generic [ref=e13]:
+            - checkbox "L1" [ref=e14]
+            - generic [ref=e17]: L1
+          - generic [ref=e18]:
+            - checkbox "L2" [ref=e19]
+            - generic [ref=e22]: L2
+          - generic [ref=e23]:
+            - checkbox "L3" [ref=e24]
+            - generic [ref=e27]: L3
+          - generic [ref=e28]:
+            - checkbox "L5" [ref=e29]
+            - generic [ref=e32]: L5
+          - generic [ref=e33]:
+            - checkbox "L7" [ref=e34]
+            - generic [ref=e37]: L7
+          - generic [ref=e38]:
+            - checkbox "L9" [ref=e39]
+            - generic [ref=e42]: L9
+          - generic [ref=e43]:
+            - checkbox "T4" [ref=e44]
+            - generic [ref=e47]: T4
+          - generic [ref=e48]:
+            - checkbox "T6" [ref=e49]
+            - generic [ref=e52]: T6
+          - generic [ref=e53]:
+            - checkbox "T8" [ref=e54]
+            - generic [ref=e57]: T8
+          - generic [ref=e58]:
+            - checkbox "T10" [ref=e59]
+            - generic [ref=e62]: T10
+    - generic [ref=e64]:
+      - generic [ref=e66]:
+        - button "Zoom in" [ref=e67] [cursor=pointer]: +
+        - button "Zoom out" [ref=e68] [cursor=pointer]: −
+      - img:
+        - generic:
+          - generic:
+            - button "València Sud" [ref=e69] [cursor=pointer]
+            - generic: València Sud
+          - generic:
+            - button "Paiporta" [ref=e70] [cursor=pointer]
+            - generic: Paiporta
+          - generic:
+            - button "Picanya" [ref=e71] [cursor=pointer]
+            - generic: Picanya
+          - generic:
+            - button "Torrent" [ref=e72] [cursor=pointer]
+            - generic: Torrent
+          - generic:
+            - button "Col·legi El Vedat" [ref=e73] [cursor=pointer]
+            - generic: Col·legi El Vedat
+          - generic:
+            - button "Realón" [ref=e74] [cursor=pointer]
+            - generic: Realón
+          - generic:
+            - button "Sant Ramon" [ref=e75] [cursor=pointer]
+            - generic: Sant Ramon
+          - generic:
+            - button "Picassent" [ref=e76] [cursor=pointer]
+            - generic: Picassent
+          - generic:
+            - button "Omet" [ref=e77] [cursor=pointer]
+            - generic: Omet
+          - generic:
+            - button "Espioca" [ref=e78] [cursor=pointer]
+            - generic: Espioca
+          - generic:
+            - button "Font Almaguer" [ref=e79] [cursor=pointer]
+            - generic: Font Almaguer
+          - generic:
+            - button "Alginet" [ref=e80] [cursor=pointer]
+            - generic: Alginet
+          - generic:
+            - button "Ausiàs March" [ref=e81] [cursor=pointer]
+            - generic: Ausiàs March
+          - generic:
+            - button "Carlet" [ref=e82] [cursor=pointer]
+            - generic: Carlet
+          - generic:
+            - button "Benimodo" [ref=e83] [cursor=pointer]
+            - generic: Benimodo
+          - generic:
+            - button "L'Alcúdia" [ref=e84] [cursor=pointer]
+            - generic: L'Alcúdia
+          - generic:
+            - button "Montortal" [ref=e85] [cursor=pointer]
+            - generic: Montortal
+          - generic:
+            - button "Massalavés" [ref=e86] [cursor=pointer]
+            - generic: Massalavés
+          - generic:
+            - button "Alberic" [ref=e87] [cursor=pointer]
+            - generic: Alberic
+          - generic:
+            - button "Castelló" [ref=e88] [cursor=pointer]
+            - generic: Castelló
+          - generic:
+            - button "Empalme" [ref=e89] [cursor=pointer]
+            - generic: Empalme
+          - generic:
+            - button "Beniferri" [ref=e90] [cursor=pointer]
+            - generic: Beniferri
+          - generic:
+            - button "Campanar" [ref=e91] [cursor=pointer]
+            - generic: Campanar
+          - generic:
+            - button "Túria" [ref=e92] [cursor=pointer]
+            - generic: Túria
+          - generic:
+            - button "Àngel Guimerà" [ref=e93] [cursor=pointer]
+            - generic: Àngel Guimerà
+          - generic:
+            - button "Pl. Espanya" [ref=e94] [cursor=pointer]
+            - generic: Pl. Espanya
+          - generic:
+            - button "Jesús" [ref=e95] [cursor=pointer]
+            - generic: Jesús
+          - generic:
+            - button "Patraix" [ref=e96] [cursor=pointer]
+            - generic: Patraix
+          - generic:
+            - button "Safranar" [ref=e97] [cursor=pointer]
+            - generic: Safranar
+          - generic:
+            - button "Sant Isidre" [ref=e98] [cursor=pointer]
+            - generic: Sant Isidre
+          - generic:
+            - button "Bétera" [ref=e99] [cursor=pointer]
+            - generic: Bétera
+          - generic:
+            - button "Horta Vella" [ref=e100] [cursor=pointer]
+            - generic: Horta Vella
+          - generic:
+            - button "Masies" [ref=e101] [cursor=pointer]
+            - generic: Masies
+          - generic:
+            - button "Seminari - CEU" [ref=e102] [cursor=pointer]
+            - generic: Seminari - CEU
+          - generic:
+            - button "Moncada - Alfara" [ref=e103] [cursor=pointer]
+            - generic: Moncada - Alfara
+          - generic:
+            - button "Massarrojos" [ref=e104] [cursor=pointer]
+            - generic: Massarrojos
+          - generic:
+            - button "Rocafort" [ref=e105] [cursor=pointer]
+            - generic: Rocafort
+          - generic:
+            - button "Godella" [ref=e106] [cursor=pointer]
+            - generic: Godella
+          - generic:
+            - button "Burjassot - Godella" [ref=e107] [cursor=pointer]
+            - generic: Burjassot - Godella
+          - generic:
+            - button "Burjassot" [ref=e108] [cursor=pointer]
+            - generic: Burjassot
+          - generic:
+            - button "Torrent Avinguda" [ref=e109] [cursor=pointer]
+            - generic: Torrent Avinguda
+          - generic:
+            - button "Paterna" [ref=e110] [cursor=pointer]
+            - generic: Paterna
+          - generic:
+            - button "Campament" [ref=e111] [cursor=pointer]
+            - generic: Campament
+          - generic:
+            - button "Les Carolines - Fira" [ref=e112] [cursor=pointer]
+            - generic: Les Carolines - Fira
+          - generic:
+            - button "Benimàmet" [ref=e113] [cursor=pointer]
+            - generic: Benimàmet
+          - generic:
+            - button "Cantereria" [ref=e114] [cursor=pointer]
+            - generic: Cantereria
+          - generic:
+            - button "Llíria" [ref=e115] [cursor=pointer]
+            - generic: Llíria
+          - generic:
+            - button "Benaguasil" [ref=e116] [cursor=pointer]
+            - generic: Benaguasil
+          - generic:
+            - button "Fondo de Benaguasil" [ref=e117] [cursor=pointer]
+            - generic: Fondo de Benaguasil
+          - generic:
+            - button "La Pobla de Vallbona" [ref=e118] [cursor=pointer]
+            - generic: La Pobla de Vallbona
+          - generic:
+            - button "Gallipont - Torre del Virrei" [ref=e119] [cursor=pointer]
+            - generic: Gallipont - Torre del Virrei
+          - generic:
+            - button "L'Eliana" [ref=e120] [cursor=pointer]
+            - generic: L'Eliana
+          - generic:
+            - button "Montesol" [ref=e121] [cursor=pointer]
+            - generic: Montesol
+          - generic:
+            - button "El Clot" [ref=e122] [cursor=pointer]
+            - generic: El Clot
+          - generic:
+            - button "Entrepins" [ref=e123] [cursor=pointer]
+            - generic: Entrepins
+          - generic:
+            - button "La Vallesa" [ref=e124] [cursor=pointer]
+            - generic: La Vallesa
+          - generic:
+            - button "La Canyada" [ref=e125] [cursor=pointer]
+            - generic: La Canyada
+          - generic:
+            - button "Font del Barranc" [ref=e126] [cursor=pointer]
+            - generic: Font del Barranc
+          - generic:
+            - button "Fuente del Jarro" [ref=e127] [cursor=pointer]
+            - generic: Fuente del Jarro
+          - generic:
+            - button "Santa Rita" [ref=e128] [cursor=pointer]
+            - generic: Santa Rita
+          - generic:
+            - button "Machado" [ref=e129] [cursor=pointer]
+            - generic: Machado
+          - generic:
+            - button "Benimaclet" [ref=e130] [cursor=pointer]
+            - generic: Benimaclet
+          - generic:
+            - button "Facultats - Manuel Broseta" [ref=e131] [cursor=pointer]
+            - generic: Facultats - Manuel Broseta
+          - generic:
+            - button "Alameda" [ref=e132] [cursor=pointer]
+            - generic: Alameda
+          - generic:
+            - button "Colón" [ref=e133] [cursor=pointer]
+            - generic: Colón
+          - generic:
+            - button "Xàtiva" [ref=e134] [cursor=pointer]
+            - generic: Xàtiva
+          - generic:
+            - button "Av. del Cid" [ref=e135] [cursor=pointer]
+            - generic: Av. del Cid
+          - generic:
+            - button "Nou d'Octubre" [ref=e136] [cursor=pointer]
+            - generic: Nou d'Octubre
+          - generic:
+            - button "Mislata" [ref=e137] [cursor=pointer]
+            - generic: Mislata
+          - generic:
+            - button "Mislata Almassil" [ref=e138] [cursor=pointer]
+            - generic: Mislata Almassil
+          - generic:
+            - button "Faitanar" [ref=e139] [cursor=pointer]
+            - generic: Faitanar
+          - generic:
+            - button "Quart de Poblet" [ref=e140] [cursor=pointer]
+            - generic: Quart de Poblet
+          - generic:
+            - button "Salt de l'Aigua" [ref=e141] [cursor=pointer]
+            - generic: Salt de l'Aigua
+          - generic:
+            - button "Manises" [ref=e142] [cursor=pointer]
+            - generic: Manises
+          - generic:
+            - button "Roses" [ref=e143] [cursor=pointer]
+            - generic: Roses
+          - generic:
+            - button "Aeroport" [ref=e144] [cursor=pointer]
+            - generic: Aeroport
+          - generic:
+            - button "Rafelbunyol" [ref=e145] [cursor=pointer]
+            - generic: Rafelbunyol
+          - generic:
+            - button "La Pobla de Farnals" [ref=e146] [cursor=pointer]
+            - generic: La Pobla de Farnals
+          - generic:
+            - button "Massamagrell" [ref=e147] [cursor=pointer]
+            - generic: Massamagrell
+          - generic:
+            - button "Museros" [ref=e148] [cursor=pointer]
+            - generic: Museros
+          - generic:
+            - button "Albalat dels Sorells" [ref=e149] [cursor=pointer]
+            - generic: Albalat dels Sorells
+          - generic:
+            - button "Foios" [ref=e150] [cursor=pointer]
+            - generic: Foios
+          - generic:
+            - button "Meliana" [ref=e151] [cursor=pointer]
+            - generic: Meliana
+          - generic:
+            - button "Almàssera" [ref=e152] [cursor=pointer]
+            - generic: Almàssera
+          - generic:
+            - button "Alboraia Peris Aragó" [ref=e153] [cursor=pointer]
+            - generic: Alboraia Peris Aragó
+          - generic:
+            - button "Alboraia Palmaret" [ref=e154] [cursor=pointer]
+            - generic: Alboraia Palmaret
+          - generic:
+            - button "Marítim" [ref=e155] [cursor=pointer]
+            - generic: Marítim
+          - generic:
+            - button "Ayora" [ref=e156] [cursor=pointer]
+            - generic: Ayora
+          - generic:
+            - button "Amistat" [ref=e157] [cursor=pointer]
+            - generic: Amistat
+          - generic:
+            - button "Aragó" [ref=e158] [cursor=pointer]
+            - generic: Aragó
+          - generic:
+            - button "Bailén" [ref=e159] [cursor=pointer]
+            - generic: Bailén
+          - generic:
+            - button "La Cova" [ref=e160] [cursor=pointer]
+            - generic: La Cova
+          - generic:
+            - button "La Presa" [ref=e161] [cursor=pointer]
+            - generic: La Presa
+          - generic:
+            - button "València la Vella" [ref=e162] [cursor=pointer]
+            - generic: València la Vella
+          - generic:
+            - button "Masia de Traver" [ref=e163] [cursor=pointer]
+            - generic: Masia de Traver
+          - generic:
+            - button "Riba-roja de Túria" [ref=e164] [cursor=pointer]
+            - generic: Riba-roja de Túria
+          - generic:
+            - button "Beteró" [ref=e165] [cursor=pointer]
+            - generic: Beteró
+          - generic:
+            - button "Tarongers - Ernest Lluch" [ref=e166] [cursor=pointer]
+            - generic: Tarongers - Ernest Lluch
+          - generic:
+            - button "La Carrasca" [ref=e167] [cursor=pointer]
+            - generic: La Carrasca
+          - generic:
+            - button "Universitat Politècnica" [ref=e168] [cursor=pointer]
+            - generic: Universitat Politècnica
+          - generic:
+            - button "Vicente Zaragozá" [ref=e169] [cursor=pointer]
+            - generic: Vicente Zaragozá
+          - generic:
+            - button "Trinitat" [ref=e170] [cursor=pointer]
+            - generic: Trinitat
+          - generic:
+            - button "Pont de Fusta" [ref=e171] [cursor=pointer]
+            - generic: Pont de Fusta
+          - generic:
+            - button "Sagunt" [ref=e172] [cursor=pointer]
+            - generic: Sagunt
+          - generic:
+            - button "Reus" [ref=e173] [cursor=pointer]
+            - generic: Reus
+          - generic:
+            - button "Marxalenes" [ref=e174] [cursor=pointer]
+            - generic: Marxalenes
+          - generic:
+            - button "Trànsits" [ref=e175] [cursor=pointer]
+            - generic: Trànsits
+          - generic:
+            - button "Benicalap" [ref=e176] [cursor=pointer]
+            - generic: Benicalap
+          - generic:
+            - button "Garbí" [ref=e177] [cursor=pointer]
+            - generic: Garbí
+          - generic:
+            - button "Florista" [ref=e178] [cursor=pointer]
+            - generic: Florista
+          - generic:
+            - button "Palau de Congressos" [ref=e179] [cursor=pointer]
+            - generic: Palau de Congressos
+          - generic:
+            - button "La Granja" [ref=e180] [cursor=pointer]
+            - generic: La Granja
+          - generic:
+            - button "Sant Joan" [ref=e181] [cursor=pointer]
+            - generic: Sant Joan
+          - generic:
+            - button "Campus" [ref=e182] [cursor=pointer]
+            - generic: Campus
+          - generic:
+            - button "Vicent Andrés Estellés" [ref=e183] [cursor=pointer]
+            - generic: Vicent Andrés Estellés
+          - generic:
+            - button "Dr. Lluch" [ref=e184] [cursor=pointer]
+            - generic: Dr. Lluch
+          - generic:
+            - button "Cabanyal" [ref=e185] [cursor=pointer]
+            - generic: Cabanyal
+          - generic:
+            - button "La Cadena" [ref=e186] [cursor=pointer]
+            - generic: La Cadena
+          - generic:
+            - button "À Punt" [ref=e187] [cursor=pointer]
+            - generic: À Punt
+          - generic:
+            - button "Parc Científic" [ref=e188] [cursor=pointer]
+            - generic: Parc Científic
+          - generic:
+            - button "Tomás y Valiente" [ref=e189] [cursor=pointer]
+            - generic: Tomás y Valiente
+          - generic:
+            - button "La Coma" [ref=e190] [cursor=pointer]
+            - generic: La Coma
+          - generic:
+            - button "Mas del Rosari" [ref=e191] [cursor=pointer]
+            - generic: Mas del Rosari
+          - generic:
+            - button "Alfauir" [ref=e192] [cursor=pointer]
+            - generic: Alfauir
+          - generic:
+            - button "Orriols" [ref=e193] [cursor=pointer]
+            - generic: Orriols
+          - generic:
+            - button "Estadi Ciutat de València" [ref=e194] [cursor=pointer]
+            - generic: Estadi Ciutat de València
+          - generic:
+            - button "Sant Miquel dels Reis" [ref=e195] [cursor=pointer]
+            - generic: Sant Miquel dels Reis
+          - generic:
+            - button "Tossal del Rei" [ref=e196] [cursor=pointer]
+            - generic: Tossal del Rei
+          - generic:
+            - button "Ll. Llarga - Terramelar" [ref=e197] [cursor=pointer]
+            - generic: Ll. Llarga - Terramelar
+          - generic:
+            - button "Francesc Cubells" [ref=e198] [cursor=pointer]
+            - generic: Francesc Cubells
+          - generic:
+            - button "Grau - La Marina" [ref=e199] [cursor=pointer]
+            - generic: Grau - La Marina
+          - generic:
+            - button "Canyamelar" [ref=e200] [cursor=pointer]
+            - generic: Canyamelar
+          - generic:
+            - button "Neptú" [ref=e201] [cursor=pointer]
+            - generic: Neptú
+          - generic:
+            - button "Platja Malva-rosa" [ref=e202] [cursor=pointer]
+            - generic: Platja Malva-rosa
+          - generic:
+            - button "Platja les Arenes" [ref=e203] [cursor=pointer]
+            - generic: Platja les Arenes
+          - generic:
+            - button "Alacant" [ref=e204] [cursor=pointer]
+            - generic: Alacant
+          - generic:
+            - button "Russafa" [ref=e205] [cursor=pointer]
+            - generic: Russafa
+          - generic:
+            - button "Amado Granell - Montolivet" [ref=e206] [cursor=pointer]
+            - generic: Amado Granell - Montolivet
+          - generic:
+            - button "Quatre Carreres" [ref=e207] [cursor=pointer]
+            - generic: Quatre Carreres
+          - generic:
+            - button "Ciutat Arts i Ciències - Justícia" [ref=e208] [cursor=pointer]
+            - generic: Ciutat Arts i Ciències - Justícia
+          - generic:
+            - button "Oceanogràfic" [ref=e209] [cursor=pointer]
+            - generic: Oceanogràfic
+          - generic:
+            - button "Moreres" [ref=e210] [cursor=pointer]
+            - generic: Moreres
+          - generic:
+            - button "Natzaret" [ref=e211] [cursor=pointer]
+            - generic: Natzaret
+          - generic:
+            - button "Fira València" [ref=e212] [cursor=pointer]
+            - generic: Fira València
+      - generic [ref=e213]: "Lines: 10 · Stations: 144"
+      - generic [ref=e219]:
+        - generic [ref=e220]:
+          - generic [ref=e221]: València Sud
+          - button "Close" [ref=e222] [cursor=pointer]
+        - generic [ref=e223]: L1 · L2 · L7
+        - generic [ref=e225]: No live departures available.
+  - complementary [ref=e214]:
+    - generic [ref=e215]:
+      - heading "20 departures" [level=2] [ref=e226]
+      - generic [ref=e228]: No departures available.
+    - generic [ref=e216]: No active incidents.
+    - generic [ref=e218]: No active alerts.

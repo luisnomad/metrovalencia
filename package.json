@@ -1,0 +1,13 @@
+{
+  "name": "metrovlc",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Real-time Metrovalencia dashboard",
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev": "pnpm -r --parallel run dev",
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "lint": "pnpm -r run lint"
+  }
+}
